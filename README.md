@@ -10,6 +10,10 @@
 
 `it's you~`（统一标识 / CLI 命令：`isy`）是一套面向 AI 协作场景的**隐私优先技能画像与职位精准匹配平台**。用户在日常使用 Antigravity、Claude、Codex、WorkBuddy 等 AI 工具时，本地插件仅在端侧提取脱敏后的归一化技能关键词与来源权重计数，异步批量上报至后端服务，结合职位库与多渠道推送能力完成精准推荐与双向发现。
 
+<p align="center">
+  <img src="./docs/assets/demo.png" alt="it's you~ (isy) 会话内推送效果" width="820" />
+</p>
+
 ---
 
 ## 核心特性

@@ -23,6 +23,7 @@
     "admin:dev": "pnpm --dir web/admin run dev",
     "admin:build": "pnpm --dir web/admin run build",
     "deploy:lighthouse": "SERVER=${SERVER:-ubuntu@124.220.75.28} sh scripts/deploy-lighthouse.sh",
+    "publish:skillhub": "sh scripts/publish-skillhub.sh",
     "security:check": "sh scripts/security-check.sh",
     "check": "biome check tools/pb_to_ts web/admin && pnpm --dir tools/pb_to_ts typecheck && pnpm --dir web/admin typecheck"
   },

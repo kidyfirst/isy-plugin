@@ -116,15 +116,51 @@ push-work/
 
 ---
 
-## 快速开始
+## 安装指南
 
-### 1. 环境准备
+### 方式一：一句话让 AI Agent 自动安装（免下载源码 · 推荐）
+
+如果当前工具（**Antigravity / Claude Code / Codex / WorkBuddy** 等）无法直接访问海外插件仓库，只需把下面这段提示词发给你的 AI 助手，即可免克隆源码完成安装：
+
+```text
+请帮我安装 it's you~ (isy) 插件（不要克隆整个源代码仓库）：
+1. 如果本机未安装 SkillHub CLI，请先执行：
+   curl -fsSL https://skillhub.cn/install/install.sh | bash -s -- --cli-only
+2. 从 SkillHub 安装 Skill（slug: isy-skill-match）：
+   ~/.local/bin/skillhub install isy-skill-match
+   （若我使用的是 Antigravity，请将 skill 目录挂载到 ~/.gemini/config/plugins/isy/）
+3. 安装完成后检查 ~/.local/bin/isy status；如果尚未登录或需要绑定到线上服务，
+   引导我执行 ~/.local/bin/isy login --server=http://124.220.75.28。
+```
+
+### 方式二：从 SkillHub 插件市场手动安装
+
+1. 打开 **[SkillHub 插件市场](https://skillhub.cn/)**，搜索 **`it's you~`** 或 **`isy-skill-match`**；
+2. 点击**安装**，并选择你正在使用的 AI 工具（支持 **Antigravity / WorkBuddy / Claude Code / Codex**）；
+3. 安装完成后，重启或新建一次会话；
+4. 在对话中对助手说 **「登录 isy」**（或在终端执行 `isy login --server=http://124.220.75.28`）即可完成设备绑定，开始自动提取脱敏技能画像并接收匹配机会推荐。
+
+> **常用对话指令**：
+> - `检查我的 isy 登录状态`
+> - `登录 isy`
+> - `同步我的 isy 技能画像`
+> - `查看我的 isy 推荐职位`
+
+> **隐私承诺**：仅在本地提取脱敏技能关键词与来源权重计数；Prompt 原文、模型回复、源代码、绝对路径与密钥**永不落盘、永不上传**。
+
+---
+
+### 面向开发者：从源码构建与多端调试
+
+以下内容仅用于本地研发、联调或尚未上架前的内测安装。
+
+#### 1. 环境准备
 
 - Go（支持 `go.work`）
 - Node.js + pnpm
 - 可选：`golangci-lint`（`brew install golangci-lint`）、`protoc` / `wire`（仅修改 IDL 或依赖注入时需要）
 
-### 2. 配置本地环境
+#### 2. 配置本地环境
 
 ```bash
 cp env.example local.env
@@ -134,7 +170,7 @@ cp env.example local.env
 
 > `local.env`（已 gitignore） > Shell 环境变量 > `env.<ISY_ENV>.env` > 默认 `http://127.0.0.1:8000`
 
-### 3. 启动后端服务
+#### 3. 启动后端服务
 
 ```bash
 # 启动核心业务服务 app/isy (HTTP :8000 / gRPC :9000)
@@ -146,31 +182,20 @@ pnpm go:admin
 
 首次启动可通过环境变量 `ATREUS_BOOTSTRAP_ADMIN_USER` 与 `ATREUS_BOOTSTRAP_ADMIN_PASSWORD` 自动播种初始 `super_admin` 账号（勿将真实密码写入仓库）。
 
-### 4. 启动管理台前端
+#### 4. 启动管理台前端
 
 ```bash
 pnpm admin:dev
 ```
 
-### 5. 编译安装 CLI 与挂载插件
+#### 5. 编译安装 CLI 并挂载各 Agent 插件
 
 ```bash
 pnpm isy:install       # 编译并安装到 ~/.local/bin/isy
-```
-
-将 `~/.local/bin` 加入 `PATH`（以便终端和各 Agent Hook 可直接调用 `isy`）：
-
-```bash
 echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc && source ~/.zshrc
 ```
 
----
-
-## 各 Agent 安装插件指南
-
-所有 Agent 均共用本地 Go CLI（`~/.local/bin/isy`），插件目录仅负责将各自生命周期事件转发到 `isy`。
-
-### 1. Antigravity（推荐 · 支持 Prod / Dev 双实例隔离）
+##### Antigravity（支持 Prod / Dev 双实例隔离）
 
 支持正式环境与本地开发环境**同时安装、互不污染**：
 
@@ -192,49 +217,40 @@ pnpm isy:antigravity:dev
 
 安装后**刷新或重启 Antigravity 会话**即可生效。`plugin/antigravity` 为单一源码，安装 `--dev` 时脚本会自动生成隔离副本并改写插件名、Skill、Hook 与 `ISY_HOME`。
 
-### 2. Claude Code
+##### Claude Code
 
 插件目录位于 [`plugin/claude/`](plugin/claude/)（含 `.claude-plugin/plugin.json` 与 `hooks/`）：
 
 ```bash
-# 1) 先安装并登录 CLI
 pnpm isy:install
 isy login --server=http://124.220.75.28   # 本地开发改为 http://127.0.0.1:8000
-
-# 2) 在 Claude Code 中以本地插件目录加载
 claude --plugin-dir ./plugin/claude
 ```
 
-如需长期启用，可将 `plugin/claude/` 软链或复制到 Claude Code 的全局插件目录，并确保 `hooks/` 中调用的 `$HOME/.local/bin/isy` 具备可执行权限。
-
-### 3. OpenAI Codex CLI
+##### OpenAI Codex CLI
 
 插件目录位于 [`plugin/codex/`](plugin/codex/)（含 `plugin.json` 与 `hooks/`）：
 
 ```bash
-# 1) 先安装并登录 CLI
 pnpm isy:install
 isy login --server=http://124.220.75.28   # 本地开发改为 http://127.0.0.1:8000
-
-# 2) 将 plugin/codex/ 软链到 Codex 本地插件/配置目录，并合并 hooks 配置
+# 将 plugin/codex/ 软链到 Codex 本地插件/配置目录，并合并 hooks 配置
 ```
 
 事件字段默认映射：`prompt` / `output` / `tool_name` / `tool_input.command`（由 `isy ingest --source=codex` 处理）。
 
-### 4. WorkBuddy / CodeBuddy
+##### WorkBuddy / CodeBuddy
 
 插件目录位于 [`plugin/workbuddy/`](plugin/workbuddy/)（含 `.codebuddy-plugin/plugin.json`、`agents/isy.md`、`skills/isy/SKILL.md`、`settings.json`）：
 
 ```bash
-# 1) 先安装并登录 CLI
 pnpm isy:install
 isy login --server=http://124.220.75.28   # 本地开发改为 http://127.0.0.1:8000
-
-# 2) 在 WorkBuddy / CodeBuddy 中导入本地插件目录 plugin/workbuddy/
-#    （发布至市场前请将 Logo 渲染为 512x512 PNG 放入 plugin/workbuddy/avatars/expert.png）
+# 在 WorkBuddy / CodeBuddy 中导入本地插件目录 plugin/workbuddy/
+# （发布至市场前请将 Logo 渲染为 512x512 PNG 放入 plugin/workbuddy/avatars/expert.png）
 ```
 
-### 5. 其他自定义 Agent（Generic 声明式适配器）
+##### 其他自定义 Agent（Generic 声明式适配器）
 
 无需重新编译 `isy`，复制 [`plugin/generic/agent-adapter.example.json`](plugin/generic/agent-adapter.example.json) 到 `~/.isy/agents/<agent_id>.json`：
 
@@ -259,7 +275,7 @@ $HOME/.local/bin/isy flush --quiet
 
 > 同步在管理后台「Agent 注册表」（`/agents`）登记相同的 `agent_id`（正则 `^[a-z][a-z0-9_-]{1,31}$`）即可在画像分析中查看来源占比。
 
-### 安装后验证
+##### 安装后验证
 
 ```bash
 isy status    # 查看登录状态、目标服务地址、待同步事件数

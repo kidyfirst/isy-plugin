@@ -5,7 +5,7 @@
 <h1 align="center">it's you~ (<code>isy</code>)</h1>
 
 <p align="center">
-  让真正匹配的机会，更快发现你 · <a href="https://kidyfirst.github.io/isy-plugin/">在线主页</a> · <a href="https://skillhub.cn/">SkillHub 市场</a>
+  让真正匹配的机会，更快发现你 · <a href="https://kidyfirst.github.io/isy-plugin/">在线主页</a> · <a href="https://skillhub.cn/skills/user_0da0cb64/isy-skill-match">SkillHub 市场</a>
 </p>
 
 `it's you~`（统一标识 / CLI 命令：`isy`）是一套面向 AI 协作场景的**隐私优先技能画像与职位精准匹配平台**。用户在日常使用 Antigravity、Claude、Codex、WorkBuddy 等 AI 工具时，本地插件仅在端侧提取脱敏后的归一化技能关键词与来源权重计数，异步批量上报至后端服务，结合职位库与多渠道推送能力完成精准推荐与双向发现。
@@ -141,7 +141,7 @@ push-work/
 
 ### 方式二：从 SkillHub 插件市场手动安装
 
-1. 打开 **[SkillHub 插件市场](https://skillhub.cn/)**，搜索 **`it's you~`** 或 **`isy-skill-match`**；
+1. 打开 **[it's you~ (isy) SkillHub 页面](https://skillhub.cn/skills/user_0da0cb64/isy-skill-match)**；
 2. 点击**安装**，并选择你正在使用的 AI 工具（支持 **Antigravity / WorkBuddy / Claude Code / Codex**）；
 3. 安装完成后，重启或新建一次会话；
 4. 在对话中对助手说 **「登录 isy」**（或在终端执行 `isy login --server=http://124.220.75.28`）即可完成设备绑定，开始自动提取脱敏技能画像并接收匹配机会推荐。

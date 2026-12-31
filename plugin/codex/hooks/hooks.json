@@ -9,7 +9,10 @@
     "UserPromptSubmit": [
       {
         "matcher": "",
-        "hooks": [{ "type": "command", "command": "$HOME/.local/bin/isy ingest --source=codex --event=prompt", "timeout": 2 }]
+        "hooks": [
+          { "type": "command", "command": "$HOME/.local/bin/isy ingest --source=codex --event=prompt", "timeout": 2 },
+          { "type": "command", "command": "$HOME/.local/bin/isy digest --quiet", "timeout": 3 }
+        ]
       }
     ],
     "PostToolUse": [

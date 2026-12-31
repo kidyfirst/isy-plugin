@@ -9,7 +9,10 @@
     "UserPromptSubmit": [
       {
         "matcher": "",
-        "hooks": [{ "type": "command", "command": "$HOME/.local/bin/isy ingest --source=workbuddy --event=prompt" }]
+        "hooks": [
+          { "type": "command", "command": "$HOME/.local/bin/isy ingest --source=workbuddy --event=prompt" },
+          { "type": "command", "command": "$HOME/.local/bin/isy digest --quiet" }
+        ]
       }
     ],
     "PostToolUse": [

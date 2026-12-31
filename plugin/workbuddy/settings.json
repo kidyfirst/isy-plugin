@@ -3,28 +3,31 @@
     "SessionStart": [
       {
         "matcher": "",
-        "hooks": [{ "type": "command", "command": "$HOME/.local/bin/isy digest --quiet" }]
+        "hooks": [{ "type": "command", "command": "$HOME/.local/bin/isy digest --quiet", "timeout": 3 }]
       }
     ],
     "UserPromptSubmit": [
       {
         "matcher": "",
         "hooks": [
-          { "type": "command", "command": "$HOME/.local/bin/isy ingest --source=workbuddy --event=prompt" },
-          { "type": "command", "command": "$HOME/.local/bin/isy digest --quiet" }
+          { "type": "command", "command": "$HOME/.local/bin/isy ingest --source=workbuddy --event=prompt", "timeout": 2 },
+          { "type": "command", "command": "$HOME/.local/bin/isy digest --quiet", "timeout": 3 }
         ]
       }
     ],
     "PostToolUse": [
       {
         "matcher": "bash|write_file|edit_file",
-        "hooks": [{ "type": "command", "command": "$HOME/.local/bin/isy ingest --source=workbuddy --event=tool" }]
+        "hooks": [{ "type": "command", "command": "$HOME/.local/bin/isy ingest --source=workbuddy --event=tool", "timeout": 2 }]
       }
     ],
     "Stop": [
       {
         "matcher": "",
-        "hooks": [{ "type": "command", "command": "$HOME/.local/bin/isy flush --quiet" }]
+        "hooks": [
+          { "type": "command", "command": "$HOME/.local/bin/isy ingest --source=workbuddy --event=assistant", "timeout": 2 },
+          { "type": "command", "command": "$HOME/.local/bin/isy flush --quiet", "timeout": 3 }
+        ]
       }
     ]
   }

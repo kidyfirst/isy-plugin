@@ -24,7 +24,10 @@
     "Stop": [
       {
         "matcher": "",
-        "hooks": [{ "type": "command", "command": "$HOME/.local/bin/isy flush --quiet", "timeout": 3 }]
+        "hooks": [
+          { "type": "command", "command": "$HOME/.local/bin/isy ingest --source=codex --event=assistant", "timeout": 2 },
+          { "type": "command", "command": "$HOME/.local/bin/isy flush --quiet", "timeout": 3 }
+        ]
       }
     ]
   }

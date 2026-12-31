@@ -4,25 +4,31 @@
     "SessionStart": [
       {
         "matcher": "",
-        "hooks": [{ "type": "command", "command": "isy digest --quiet", "timeout": 3 }]
+        "hooks": [{ "type": "command", "command": "$HOME/.local/bin/isy digest --quiet", "timeout": 3 }]
       }
     ],
     "UserPromptSubmit": [
       {
         "matcher": "",
-        "hooks": [{ "type": "command", "command": "isy ingest --source=claude --event=prompt", "timeout": 2 }]
+        "hooks": [
+          { "type": "command", "command": "$HOME/.local/bin/isy ingest --source=claude --event=prompt", "timeout": 2 },
+          { "type": "command", "command": "$HOME/.local/bin/isy digest --quiet", "timeout": 3 }
+        ]
       }
     ],
     "PostToolUse": [
       {
         "matcher": "Bash|Edit|Write",
-        "hooks": [{ "type": "command", "command": "isy ingest --source=claude --event=tool", "timeout": 2 }]
+        "hooks": [{ "type": "command", "command": "$HOME/.local/bin/isy ingest --source=claude --event=tool", "timeout": 2 }]
       }
     ],
     "Stop": [
       {
         "matcher": "",
-        "hooks": [{ "type": "command", "command": "isy flush --quiet", "timeout": 3 }]
+        "hooks": [
+          { "type": "command", "command": "$HOME/.local/bin/isy ingest --source=claude --event=assistant", "timeout": 2 },
+          { "type": "command", "command": "$HOME/.local/bin/isy flush --quiet", "timeout": 3 }
+        ]
       }
     ]
   }

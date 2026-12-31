@@ -1,0 +1,253 @@
+syntax = "proto3";
+
+package push.v1;
+
+import "google/api/annotations.proto";
+import "google/protobuf/field_mask.proto";
+import "google/protobuf/timestamp.proto";
+import "validate/validate.proto";
+
+option go_package = "github.com/atreus-go/idl/push/v1;v1";
+
+service PushService {
+  rpc GetPreference(GetPreferenceRequest) returns (Preference) {
+    option (google.api.http) = {
+      get: "/v1/preferences"
+    };
+  }
+
+  rpc UpdatePreference(UpdatePreferenceRequest) returns (Preference) {
+    option (google.api.http) = {
+      patch: "/v1/preferences"
+      body: "*"
+    };
+  }
+
+  rpc TestPushChannel(TestPushChannelRequest) returns (TestPushChannelReply) {
+    option (google.api.http) = {
+      post: "/v1/push/channels/test"
+      body: "*"
+    };
+  }
+
+  rpc TriggerPush(TriggerPushRequest) returns (TriggerPushReply) {
+    option (google.api.http) = {
+      post: "/v1/push/trigger"
+      body: "*"
+    };
+  }
+
+  rpc ListDeliveries(ListDeliveriesRequest) returns (ListDeliveriesReply) {
+    option (google.api.http) = {
+      get: "/v1/push/deliveries"
+    };
+  }
+
+  // Internal gRPC-only RPCs consumed by app/admin.
+  rpc AdminBatchPushJob(AdminBatchPushJobRequest) returns (AdminBatchPushJobReply);
+  rpc AdminStartAutoPushJob(AdminStartAutoPushJobRequest) returns (AutoPushTaskStatus);
+  rpc AdminGetAutoPushTask(AdminGetAutoPushTaskRequest) returns (AutoPushTaskStatus);
+  rpc AdminAckAutoPushTask(AdminAckAutoPushTaskRequest) returns (AutoPushTaskStatus);
+  rpc AdminOpenJobByTicket(AdminOpenJobByTicketRequest) returns (AdminOpenJobByTicketReply);
+  rpc AdminGetJobPushStats(AdminGetJobPushStatsRequest) returns (AdminGetJobPushStatsReply);
+  rpc AdminListJobPushBatches(AdminListJobPushBatchesRequest) returns (AdminListJobPushBatchesReply);
+}
+
+message PushChannelConfig {
+  string channel_type = 1 [(validate.rules).string = {min_len: 1, max_len: 32}];
+  string target = 2 [(validate.rules).string = {max_len: 512}];
+  bool enabled = 3;
+  double min_score = 4 [(validate.rules).double = {gte: 0, lte: 100}];
+}
+
+message Preference {
+  string user_id = 1;
+  repeated string cities = 2;
+  int32 min_salary_k = 3;
+  bool remote_only = 4;
+  int32 daily_limit = 5;
+  string quiet_hours = 6;
+  repeated PushChannelConfig channels = 7;
+  google.protobuf.Timestamp updated_at = 8;
+}
+
+message GetPreferenceRequest {}
+
+message UpdatePreferenceRequest {
+  repeated string cities = 1;
+  int32 min_salary_k = 2 [(validate.rules).int32 = {gte: 0}];
+  bool remote_only = 3;
+  int32 daily_limit = 4 [(validate.rules).int32 = {gte: 0, lte: 50}];
+  string quiet_hours = 5 [(validate.rules).string = {max_len: 32}];
+  repeated PushChannelConfig channels = 6;
+  google.protobuf.FieldMask update_mask = 7;
+}
+
+message TestPushChannelRequest {
+  string channel_type = 1 [(validate.rules).string = {min_len: 1, max_len: 32}];
+  string target = 2 [(validate.rules).string = {max_len: 512}];
+}
+
+message TestPushChannelReply {
+  bool ok = 1;
+  string message = 2;
+  string external_msg_id = 3;
+}
+
+message TriggerPushRequest {
+  bool dry_run = 1;
+}
+
+message TriggerPushReply {
+  int32 notification_count = 1;
+  int32 reached_count = 2;
+  repeated NotificationDelivery deliveries = 3;
+}
+
+message NotificationDelivery {
+  int64 id = 1;
+  int64 notification_id = 2;
+  string channel_type = 3;
+  string target = 4;
+  string status = 5;
+  bool is_reached = 6;
+  int32 attempt_count = 7;
+  string external_msg_id = 8;
+  string last_error = 9;
+  google.protobuf.Timestamp reached_at = 10;
+}
+
+message ListDeliveriesRequest {
+  int32 page_size = 1 [(validate.rules).int32 = {gte: 0, lte: 100}];
+  int32 page_offset = 2 [(validate.rules).int32 = {gte: 0}];
+  string channel_type = 3 [(validate.rules).string = {max_len: 32}];
+}
+
+message ListDeliveriesReply {
+  repeated NotificationDelivery items = 1;
+  int32 total = 2;
+}
+
+message SkillTierFilter {
+  string keyword = 1 [(validate.rules).string = {min_len: 1, max_len: 64}];
+  string level = 2 [(validate.rules).string = {in: ["top10", "top50", "low"]}];
+}
+
+message AdminBatchPushJobRequest {
+  string job_id = 1 [(validate.rules).string = {min_len: 1, max_len: 64}];
+  repeated SkillTierFilter filters = 2 [(validate.rules).repeated = {max_items: 50}];
+  repeated string user_ids = 3 [(validate.rules).repeated = {max_items: 500}];
+  string operator_name = 4 [(validate.rules).string = {max_len: 64}];
+}
+
+message AdminBatchPushJobReply {
+  int32 target_user_count = 1;
+  int32 notification_count = 2;
+  int32 delivery_count = 3;
+  int32 reached_count = 4;
+  repeated string channels = 5;
+  repeated NotificationDelivery deliveries = 6;
+  AutoPushTaskStatus task = 7;
+}
+
+message AdminStartAutoPushJobRequest {
+  string job_id = 1 [(validate.rules).string = {min_len: 1, max_len: 64}];
+  double min_score = 2 [(validate.rules).double = {gte: 0, lte: 100}];
+  string operator_name = 3 [(validate.rules).string = {max_len: 64}];
+}
+
+message AdminGetAutoPushTaskRequest {}
+
+message AdminAckAutoPushTaskRequest {
+  string task_id = 1 [(validate.rules).string = {max_len: 64}];
+}
+
+message AutoPushTaskStatus {
+  bool has_task = 1;
+  string task_id = 2;
+  string job_id = 3;
+  string job_title = 4;
+  string job_company = 5;
+  // idle | matching | pushing | completed | failed
+  string status = 6;
+  double min_score = 7;
+  int32 matched_users = 8;
+  int32 processed_users = 9;
+  int32 success_users = 10;
+  int32 delivery_count = 11;
+  int32 reached_count = 12;
+  repeated string channels = 13;
+  string message = 14;
+  google.protobuf.Timestamp started_at = 15;
+  google.protobuf.Timestamp finished_at = 16;
+  // auto | manual
+  string mode = 17;
+  string operator_name = 18;
+}
+
+message AdminOpenJobByTicketRequest {
+  string ticket = 1 [(validate.rules).string = {min_len: 1, max_len: 128}];
+}
+
+message AdminOpenJobByTicketReply {
+  bool valid = 1;
+  bool first_open = 2;
+  string reason = 3;
+  string job_id = 4;
+  string title = 5;
+  string company = 6;
+  string city = 7;
+  bool remote = 8;
+  int32 salary_min_k = 9;
+  int32 salary_max_k = 10;
+  string url = 11;
+  string description = 12;
+  repeated string tags = 13;
+  string status = 14;
+  google.protobuf.Timestamp published_at = 15;
+  google.protobuf.Timestamp opened_at = 16;
+}
+
+message JobPushStatItem {
+  string job_id = 1;
+  int32 pushed_count = 2;
+  int32 opened_count = 3;
+  double open_rate = 4;
+}
+
+message AdminGetJobPushStatsRequest {
+  repeated string job_ids = 1 [(validate.rules).repeated = {max_items: 200}];
+}
+
+message AdminGetJobPushStatsReply {
+  repeated JobPushStatItem items = 1;
+}
+
+message JobPushBatchItem {
+  string batch_id = 1;
+  string job_id = 2;
+  string mode = 3;
+  string operator_name = 4;
+  string status = 5;
+  int32 target_users = 6;
+  int32 success_users = 7;
+  int32 opened_users = 8;
+  int32 delivery_count = 9;
+  int32 reached_count = 10;
+  double open_rate = 11;
+  repeated string channels = 12;
+  string filter_summary = 13;
+  google.protobuf.Timestamp started_at = 14;
+  google.protobuf.Timestamp finished_at = 15;
+}
+
+message AdminListJobPushBatchesRequest {
+  string job_id = 1 [(validate.rules).string = {min_len: 1, max_len: 64}];
+  int32 page_size = 2 [(validate.rules).int32 = {gte: 0, lte: 100}];
+  int32 page_offset = 3 [(validate.rules).int32 = {gte: 0}];
+}
+
+message AdminListJobPushBatchesReply {
+  repeated JobPushBatchItem items = 1;
+  int32 total = 2;
+}

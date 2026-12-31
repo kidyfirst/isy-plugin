@@ -1,0 +1,171 @@
+syntax = "proto3";
+
+package job.v1;
+
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+import "google/protobuf/field_mask.proto";
+import "google/protobuf/timestamp.proto";
+import "validate/validate.proto";
+
+option go_package = "github.com/atreus-go/idl/job/v1;v1";
+
+service JobService {
+  rpc ListMatchedJobs(ListMatchedJobsRequest) returns (ListMatchedJobsReply) {
+    option (google.api.http) = {
+      get: "/v1/jobs/matches"
+    };
+  }
+
+  rpc GetDailyDigest(GetDailyDigestRequest) returns (GetDailyDigestReply) {
+    option (google.api.http) = {
+      get: "/v1/jobs/digest"
+    };
+  }
+
+  rpc GetJob(GetJobRequest) returns (JobItem) {
+    option (google.api.http) = {
+      get: "/v1/jobs/{job_id}"
+    };
+  }
+
+  rpc SubmitJobFeedback(SubmitJobFeedbackRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      post: "/v1/jobs/{job_id}/feedback"
+      body: "*"
+    };
+  }
+
+  // Internal gRPC-only RPCs consumed by app/admin.
+  rpc AdminCreateJob(AdminCreateJobRequest) returns (JobItem);
+  rpc AdminUpdateJob(AdminUpdateJobRequest) returns (JobItem);
+  rpc AdminDeleteJob(AdminDeleteJobRequest) returns (google.protobuf.Empty);
+  rpc AdminBatchImportJobs(AdminBatchImportJobsRequest) returns (AdminBatchImportJobsReply);
+  rpc AdminListJobs(AdminListJobsRequest) returns (AdminListJobsReply);
+  rpc AdminListUserJobMatches(AdminListUserJobMatchesRequest) returns (ListMatchedJobsReply);
+}
+
+message JobItem {
+  string job_id = 1;
+  string source = 2;
+  string external_id = 3;
+  string title = 4;
+  string company = 5;
+  string city = 6;
+  bool remote = 7;
+  int32 salary_min_k = 8;
+  int32 salary_max_k = 9;
+  string url = 10;
+  string description = 11;
+  repeated string tags = 12;
+  string status = 13;
+  google.protobuf.Timestamp published_at = 14;
+  google.protobuf.Timestamp created_at = 15;
+  google.protobuf.Timestamp updated_at = 16;
+}
+
+message MatchedJobItem {
+  JobItem job = 1;
+  double score = 2;
+  repeated string matched_keywords = 3;
+  repeated string missing_keywords = 4;
+  string feedback_action = 5;
+  google.protobuf.Timestamp matched_at = 6;
+  string detail_url = 7;
+  string open_ticket = 8;
+}
+
+message ListMatchedJobsRequest {
+  int32 page_size = 1 [(validate.rules).int32 = {gte: 0, lte: 100}];
+  int32 page_offset = 2 [(validate.rules).int32 = {gte: 0}];
+  string city = 3 [(validate.rules).string = {max_len: 64}];
+  bool remote_only = 4;
+}
+
+message ListMatchedJobsReply {
+  repeated MatchedJobItem items = 1;
+  int32 total = 2;
+}
+
+message GetDailyDigestRequest {
+  int32 limit = 1 [(validate.rules).int32 = {gte: 0, lte: 20}];
+  bool ack = 2;
+}
+
+message GetDailyDigestReply {
+  string summary = 1;
+  repeated MatchedJobItem jobs = 2;
+  int32 unread_count = 3;
+}
+
+message GetJobRequest {
+  string job_id = 1 [(validate.rules).string = {min_len: 1, max_len: 64}];
+}
+
+message SubmitJobFeedbackRequest {
+  string job_id = 1 [(validate.rules).string = {min_len: 1, max_len: 64}];
+  string action = 2 [(validate.rules).string = {in: ["applied", "dismissed", "saved", "blocked_company"]}];
+  string reason = 3 [(validate.rules).string = {max_len: 256}];
+}
+
+message AdminCreateJobRequest {
+  string source = 1 [(validate.rules).string = {max_len: 64}];
+  string external_id = 2 [(validate.rules).string = {max_len: 128}];
+  string title = 3 [(validate.rules).string = {min_len: 1, max_len: 200}];
+  string company = 4 [(validate.rules).string = {min_len: 1, max_len: 128}];
+  string city = 5 [(validate.rules).string = {max_len: 64}];
+  bool remote = 6;
+  int32 salary_min_k = 7 [(validate.rules).int32 = {gte: 0}];
+  int32 salary_max_k = 8 [(validate.rules).int32 = {gte: 0}];
+  string url = 9 [(validate.rules).string = {max_len: 512}];
+  string description = 10 [(validate.rules).string = {max_len: 20000}];
+  repeated string tags = 11;
+  string status = 12 [(validate.rules).string = {in: ["", "draft", "published", "closed"]}];
+}
+
+message AdminUpdateJobRequest {
+  string job_id = 1 [(validate.rules).string = {min_len: 1, max_len: 64}];
+  string title = 2 [(validate.rules).string = {max_len: 200}];
+  string company = 3 [(validate.rules).string = {max_len: 128}];
+  string city = 4 [(validate.rules).string = {max_len: 64}];
+  bool remote = 5;
+  int32 salary_min_k = 6 [(validate.rules).int32 = {gte: 0}];
+  int32 salary_max_k = 7 [(validate.rules).int32 = {gte: 0}];
+  string url = 8 [(validate.rules).string = {max_len: 512}];
+  string description = 9 [(validate.rules).string = {max_len: 20000}];
+  repeated string tags = 10;
+  string status = 11 [(validate.rules).string = {in: ["", "draft", "published", "closed"]}];
+  google.protobuf.FieldMask update_mask = 12;
+}
+
+message AdminDeleteJobRequest {
+  string job_id = 1 [(validate.rules).string = {min_len: 1, max_len: 64}];
+}
+
+message AdminBatchImportJobsRequest {
+  repeated AdminCreateJobRequest jobs = 1 [(validate.rules).repeated = {min_items: 1, max_items: 200}];
+}
+
+message AdminBatchImportJobsReply {
+  int32 imported_count = 1;
+  int32 skipped_count = 2;
+}
+
+message AdminListJobsRequest {
+  string query = 1 [(validate.rules).string = {max_len: 128}];
+  string status = 2 [(validate.rules).string = {max_len: 32}];
+  string source = 3 [(validate.rules).string = {max_len: 64}];
+  int32 page_size = 4 [(validate.rules).int32 = {gte: 0, lte: 100}];
+  int32 page_offset = 5 [(validate.rules).int32 = {gte: 0}];
+}
+
+message AdminListJobsReply {
+  repeated JobItem items = 1;
+  int32 total = 2;
+}
+
+message AdminListUserJobMatchesRequest {
+  string user_id = 1 [(validate.rules).string = {min_len: 1, max_len: 64}];
+  int32 page_size = 2 [(validate.rules).int32 = {gte: 0, lte: 100}];
+  int32 page_offset = 3 [(validate.rules).int32 = {gte: 0}];
+}

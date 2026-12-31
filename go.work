@@ -1,0 +1,9 @@
+go 1.26.0
+
+use (
+	./app/admin
+	./app/isy
+	./atreus
+	./idl
+	./tools/isy
+)

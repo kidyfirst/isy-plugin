@@ -1,0 +1,32 @@
+service:
+  name: isy
+  version: v0.1.0
+
+server:
+  http:
+    addr: 0.0.0.0:8000
+    timeout: 5s
+  grpc:
+    # Bind strictly to a private VPC / loopback interface, never a public IP.
+    addr: "${ISY_GRPC_BIND_ADDR}"
+    timeout: 5s
+
+data:
+  database:
+    driver: postgres
+    # Inject credentials via environment variables (never commit secrets):
+    # ISY_DB_HOST, ISY_DB_PORT, ISY_DB_USER, ISY_DB_PASSWORD, ISY_DB_NAME
+    host: "${ISY_DB_HOST}"
+    port: 5432
+    name: "${ISY_DB_NAME}"
+    username: "${ISY_DB_USER}"
+    password: "${ISY_DB_PASSWORD}"
+    dsn: "postgres://${ISY_DB_USER}:${ISY_DB_PASSWORD}@${ISY_DB_HOST}:${ISY_DB_PORT}/${ISY_DB_NAME}?sslmode=require"
+  init_sql: "../../deploy/sql/isy_init.sql"
+
+auth:
+  internal_service_token: "${ATREUS_INTERNAL_SERVICE_TOKEN}"
+
+push:
+  default_daily_limit: 3
+  cooldown_days: 30

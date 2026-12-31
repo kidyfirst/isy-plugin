@@ -1,0 +1,7 @@
+{
+  "id": "my-new-agent",
+  "prompt_field": "prompt",
+  "response_field": "response",
+  "tool_field": "tool_name",
+  "command_field": "tool_input.command"
+}

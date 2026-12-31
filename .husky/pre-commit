@@ -1,0 +1,62 @@
+#!/usr/bin/env sh
+set -eu
+
+STAGED_FILES="$(git diff --cached --name-only --diff-filter=ACMR)"
+if [ -z "$STAGED_FILES" ]; then
+  exit 0
+fi
+
+# ---------------------------------------------------------------------------
+# 0. Security Check (block secrets, env files, keys, and SQLite DBs)
+# ---------------------------------------------------------------------------
+sh scripts/security-check.sh --staged
+
+# ---------------------------------------------------------------------------
+# 1. TypeScript / Frontend (Biome lint + typecheck + pb_to_ts tests)
+# ---------------------------------------------------------------------------
+TS_FILES="$(echo "$STAGED_FILES" | grep -E '^(tools/pb_to_ts|web/admin)/.*\.(ts|tsx|js|jsx|mjs|cjs|json)$' || true)"
+if [ -n "$TS_FILES" ]; then
+  echo "[pre-commit] Running Biome check on staged frontend files..."
+  echo "$TS_FILES" | xargs pnpm exec biome check
+fi
+
+if echo "$STAGED_FILES" | grep -q '^tools/pb_to_ts/'; then
+  echo "[pre-commit] Running tools/pb_to_ts typecheck and unit tests..."
+  pnpm --dir tools/pb_to_ts typecheck
+  pnpm --dir tools/pb_to_ts test
+fi
+
+if echo "$STAGED_FILES" | grep -q '^web/admin/'; then
+  echo "[pre-commit] Running web/admin typecheck..."
+  pnpm --dir web/admin typecheck
+fi
+
+# ---------------------------------------------------------------------------
+# 2. Go Modules (gofmt + go vet + go test -race on affected modules only)
+# ---------------------------------------------------------------------------
+GO_FILES="$(echo "$STAGED_FILES" | grep -E '\.go$' || true)"
+if [ -n "$GO_FILES" ]; then
+  if ! command -v go >/dev/null 2>&1; then
+    echo "[pre-commit] WARNING: go not found on PATH; skipping Go lint/test."
+    exit 0
+  fi
+
+  UNFORMATTED="$(echo "$GO_FILES" | xargs gofmt -l)"
+  if [ -n "$UNFORMATTED" ]; then
+    echo "[pre-commit] ERROR: Unformatted Go files (run gofmt -w):"
+    echo "$UNFORMATTED"
+    exit 1
+  fi
+
+  for mod in atreus idl app/isy app/admin tools/isy; do
+    if echo "$STAGED_FILES" | grep -q "^${mod}/"; then
+      echo "[pre-commit] Running lint and go test -race in ${mod}..."
+      if [ "$mod" != "idl" ] && command -v golangci-lint >/dev/null 2>&1; then
+        (cd "$mod" && golangci-lint run ./...)
+      else
+        (cd "$mod" && go vet ./...)
+      fi
+      (cd "$mod" && go test -race ./...)
+    fi
+  done
+fi

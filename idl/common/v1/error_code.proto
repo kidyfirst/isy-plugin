@@ -1,0 +1,54 @@
+syntax = "proto3";
+
+package common.v1;
+
+option go_package = "github.com/atreus-go/idl/common/v1;v1";
+
+// ErrorCode defines the single source of truth for all microservice error codes.
+//
+// Range allocation:
+//   - 0               : OK (success)
+//   - 400 ~ 599       : Common service / infrastructure errors (non-business)
+//   - 1001001~1001999 : app/isy - auth module
+//   - 1002001~1002999 : app/isy - skill & agent registry module
+//   - 1003001~1003999 : app/isy - job & matching module
+//   - 1004001~1004999 : app/isy - push & delivery module
+//   - 2001001~2001999 : app/admin - admin auth, RBAC & audit module
+enum ErrorCode {
+  OK = 0;
+
+  // Common service errors (non-business)
+  BAD_REQUEST = 400;
+  FORBIDDEN = 403;
+  NOT_FOUND = 404;
+  INTERNAL_ERROR = 500;
+  NO_AUTH = 502;
+  SERVICE_UNAVAILABLE = 503;
+
+  // app/isy - auth module (1001001 ~ 1001999)
+  ISY_AUTH_INVALID_CREDENTIALS = 1001001;
+  ISY_AUTH_TOKEN_EXPIRED = 1001002;
+  ISY_AUTH_DEVICE_CODE_PENDING = 1001003;
+  ISY_AUTH_DEVICE_CODE_EXPIRED = 1001004;
+  ISY_AUTH_USER_NOT_FOUND = 1001005;
+
+  // app/isy - skill & agent registry module (1002001 ~ 1002999)
+  ISY_SKILL_INVALID_AGENT_ID = 1002001;
+  ISY_SKILL_NOT_FOUND = 1002002;
+  ISY_AGENT_NOT_FOUND = 1002003;
+
+  // app/isy - job & matching module (1003001 ~ 1003999)
+  ISY_JOB_NOT_FOUND = 1003001;
+  ISY_JOB_INVALID_STATUS = 1003002;
+  ISY_JOB_DUPLICATE = 1003003;
+
+  // app/isy - push & delivery module (1004001 ~ 1004999)
+  ISY_PUSH_CHANNEL_NOT_SUPPORTED = 1004001;
+  ISY_PUSH_DELIVERY_FAILED = 1004002;
+
+  // app/admin - auth, RBAC & audit module (2001001 ~ 2001999)
+  ADMIN_INVALID_CREDENTIALS = 2001001;
+  ADMIN_FORBIDDEN = 2001002;
+  ADMIN_NOT_FOUND = 2001003;
+  ADMIN_ALREADY_EXISTS = 2001004;
+}

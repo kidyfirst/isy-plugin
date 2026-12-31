@@ -1,0 +1,30 @@
+service:
+  name: isy
+  version: v0.1.0
+
+server:
+  http:
+    addr: 127.0.0.1:8000
+    timeout: 5s
+  grpc:
+    addr: 127.0.0.1:9000
+    timeout: 5s
+
+data:
+  database:
+    driver: sqlite
+    host: ""
+    port: 0
+    name: "isy"
+    username: ""
+    password: ""
+    dsn: "file:./data/isy.db?_pragma=journal_mode(WAL)&_pragma=busy_timeout(5000)&_pragma=foreign_keys(1)"
+  init_sql: "../../deploy/sql/isy_init.sql"
+
+auth:
+  # Local development token (override via ATREUS_INTERNAL_SERVICE_TOKEN in prod).
+  internal_service_token: ""
+
+push:
+  default_daily_limit: 3
+  cooldown_days: 30

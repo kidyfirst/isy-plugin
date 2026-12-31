@@ -1,0 +1,32 @@
+{
+  "name": "push-work",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "prepare": "husky",
+    "isy:build": "sh scripts/build-isy.sh",
+    "isy:build:prod": "ISY_ENV=prod sh scripts/build-isy.sh",
+    "isy:install": "sh scripts/build-isy.sh --install",
+    "isy:antigravity": "sh scripts/install-antigravity.sh",
+    "isy:antigravity:prod": "sh scripts/install-antigravity.sh --prod",
+    "isy:antigravity:dev": "sh scripts/install-antigravity.sh --dev",
+    "isy:test": "go test -C tools/isy -race ./...",
+    "go:wire": "make wire",
+    "go:lint": "make lint",
+    "db:init": "sh scripts/init-db.sh",
+    "go:isy": "make run-isy",
+    "go:admin": "make run-admin",
+    "go:isy:dev": "make dev-isy",
+    "go:admin:dev": "make dev-admin",
+    "pb:gen": "pnpm --dir web/admin run gen:pb",
+    "pb:test": "pnpm --dir tools/pb_to_ts test",
+    "admin:dev": "pnpm --dir web/admin run dev",
+    "admin:build": "pnpm --dir web/admin run build",
+    "deploy:lighthouse": "SERVER=${SERVER:-ubuntu@124.220.75.28} sh scripts/deploy-lighthouse.sh",
+    "security:check": "sh scripts/security-check.sh",
+    "check": "biome check tools/pb_to_ts web/admin && pnpm --dir tools/pb_to_ts typecheck && pnpm --dir web/admin typecheck"
+  },
+  "devDependencies": {
+    "husky": "^9.1.7"
+  }
+}

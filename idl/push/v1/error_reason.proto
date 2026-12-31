@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package push.v1;
+
+import "errors/errors.proto";
+
+option go_package = "github.com/atreus-go/idl/push/v1;v1";
+
+enum PushErrorReason {
+  option (errors.default_code) = 500;
+
+  PUSH_ERROR_REASON_UNSPECIFIED = 0;
+  CHANNEL_NOT_SUPPORTED = 1 [(errors.code) = 400];
+  DELIVERY_FAILED = 2 [(errors.code) = 502];
+}

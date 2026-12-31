@@ -1,0 +1,16 @@
+{
+  "name": "isy",
+  "displayName": "it's you~ (isy)",
+  "version": "0.1.0",
+  "description": "it's you~ (isy) — 根据日常使用 Agent 的真实行为在本地提取脱敏技能画像，推荐与您技能匹配的机会，更快的被发现。",
+  "author": {
+    "name": "kidy"
+  },
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "检查我的 isy 登录状态",
+    "帮我登录 isy",
+    "看看我最近积累了哪些技能关键词",
+    "推荐今天和我最匹配的新机会"
+  ]
+}

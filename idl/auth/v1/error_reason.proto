@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package auth.v1;
+
+import "errors/errors.proto";
+
+option go_package = "github.com/atreus-go/idl/auth/v1;v1";
+
+enum AuthErrorReason {
+  option (errors.default_code) = 500;
+
+  AUTH_ERROR_REASON_UNSPECIFIED = 0;
+  INVALID_CREDENTIALS = 1 [(errors.code) = 401];
+  TOKEN_EXPIRED = 2 [(errors.code) = 401];
+  DEVICE_CODE_PENDING = 3 [(errors.code) = 400];
+  DEVICE_CODE_EXPIRED = 4 [(errors.code) = 400];
+  USER_NOT_FOUND = 5 [(errors.code) = 404];
+}

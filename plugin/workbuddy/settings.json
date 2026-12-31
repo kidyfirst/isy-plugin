@@ -1,0 +1,28 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [{ "type": "command", "command": "isy digest --quiet" }]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "matcher": "",
+        "hooks": [{ "type": "command", "command": "isy ingest --source=workbuddy --event=prompt" }]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "bash|write_file|edit_file",
+        "hooks": [{ "type": "command", "command": "isy ingest --source=workbuddy --event=tool" }]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [{ "type": "command", "command": "isy flush --quiet" }]
+      }
+    ]
+  }
+}

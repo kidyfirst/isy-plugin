@@ -1,0 +1,34 @@
+# Local environment overrides (highest priority, never commit)
+local.env
+*.local.env
+deploy/.env.prod
+.env.local
+*.env.local
+credentials.json
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+
+# Dependencies & build artifacts
+node_modules/
+dist/
+deploy/dist/
+.next/
+web/admin/out/
+*.tsbuildinfo
+bin/
+tmp/
+tools/isy/bin/
+app/*/bin/
+
+# Local SQLite databases & logs
+*.db
+*.db-wal
+*.db-shm
+*.log
+
+# OS / Editor
+.DS_Store

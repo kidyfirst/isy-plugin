@@ -1,0 +1,20 @@
+[Unit]
+Description=it's you~ (isy) admin microservice
+After=network.target isy-server.service
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/push-work
+EnvironmentFile=/home/ubuntu/push-work/.env.prod
+Environment=ADMIN_DB_PATH=/home/ubuntu/push-work/data/admin/admin.db
+Environment=ADMIN_INIT_SQL=/home/ubuntu/push-work/sql/admin_init.sql
+Environment=ATREUS_ADMIN_HTTP_ADDR=127.0.0.1:8001
+Environment=ATREUS_ADMIN_GRPC_ADDR=127.0.0.1:9001
+Environment=ATREUS_ISY_GRPC_ADDR=127.0.0.1:9000
+ExecStart=/home/ubuntu/push-work/bin/admin-server -conf /home/ubuntu/push-work/configs/admin/config.yaml
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

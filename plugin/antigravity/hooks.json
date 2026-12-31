@@ -1,0 +1,49 @@
+{
+  "isy": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "$HOME/.local/bin/isy digest --quiet --format=antigravity-hook",
+        "timeout": 3
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "$HOME/.local/bin/isy ingest --source=antigravity --event=prompt",
+        "timeout": 2
+      },
+      {
+        "type": "command",
+        "command": "$HOME/.local/bin/isy digest --quiet --format=antigravity-hook --only-turn-start",
+        "timeout": 3
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "run_command|edit_file|write_file",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/.local/bin/isy ingest --source=antigravity --event=tool",
+            "timeout": 2
+          }
+        ]
+      }
+    ],
+    "PostInvocation": [
+      {
+        "type": "command",
+        "command": "$HOME/.local/bin/isy ingest --source=antigravity --event=assistant",
+        "timeout": 2
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "$HOME/.local/bin/isy flush --quiet",
+        "timeout": 3
+      }
+    ]
+  }
+}

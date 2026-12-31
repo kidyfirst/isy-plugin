@@ -1,0 +1,1935 @@
+# Generated with protoc-gen-openapi
+# https://github.com/google/gnostic/tree/master/cmd/protoc-gen-openapi
+
+openapi: 3.0.3
+info:
+    title: ""
+    version: 0.0.1
+paths:
+    /v1/admin/accounts/list:
+        post:
+            tags:
+                - AdminService
+            operationId: AdminService_ListAdminAccounts
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/admin.v1.ListAdminAccountsRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/admin.v1.ListAdminAccountsReply'
+    /v1/admin/accounts/upsert:
+        post:
+            tags:
+                - AdminService
+            operationId: AdminService_UpsertAdminAccount
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/admin.v1.UpsertAdminAccountRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/admin.v1.AdminAccount'
+    /v1/admin/agents/list:
+        post:
+            tags:
+                - AdminService
+            operationId: AdminService_ListAgents
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/skill.v1.AdminListAgentsRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/skill.v1.AdminListAgentsReply'
+    /v1/admin/agents/upsert:
+        post:
+            tags:
+                - AdminService
+            operationId: AdminService_UpsertAgent
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/skill.v1.AdminUpsertAgentRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/skill.v1.AgentInfo'
+    /v1/admin/audit-logs/list:
+        post:
+            tags:
+                - AdminService
+            operationId: AdminService_ListAuditLogs
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/admin.v1.ListAuditLogsRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/admin.v1.ListAuditLogsReply'
+    /v1/admin/auth/login:
+        post:
+            tags:
+                - AdminService
+            operationId: AdminService_AdminLogin
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/admin.v1.AdminLoginRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/admin.v1.AdminLoginReply'
+    /v1/admin/auth/me:
+        post:
+            tags:
+                - AdminService
+            operationId: AdminService_GetAdminMe
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/admin.v1.GetAdminMeRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/admin.v1.AdminAccount'
+    /v1/admin/jobs/auto-push/ack:
+        post:
+            tags:
+                - AdminService
+            operationId: AdminService_AckAutoPushTask
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/push.v1.AdminAckAutoPushTaskRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/push.v1.AutoPushTaskStatus'
+    /v1/admin/jobs/auto-push/start:
+        post:
+            tags:
+                - AdminService
+            operationId: AdminService_StartAutoPushJob
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/push.v1.AdminStartAutoPushJobRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/push.v1.AutoPushTaskStatus'
+    /v1/admin/jobs/auto-push/status:
+        post:
+            tags:
+                - AdminService
+            operationId: AdminService_GetAutoPushTask
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/push.v1.AdminGetAutoPushTaskRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/push.v1.AutoPushTaskStatus'
+    /v1/admin/jobs/batch-import:
+        post:
+            tags:
+                - AdminService
+            operationId: AdminService_BatchImportJobs
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/job.v1.AdminBatchImportJobsRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/job.v1.AdminBatchImportJobsReply'
+    /v1/admin/jobs/batch-push:
+        post:
+            tags:
+                - AdminService
+            operationId: AdminService_BatchPushJob
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/push.v1.AdminBatchPushJobRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/push.v1.AdminBatchPushJobReply'
+    /v1/admin/jobs/create:
+        post:
+            tags:
+                - AdminService
+            operationId: AdminService_CreateJob
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/job.v1.AdminCreateJobRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/job.v1.JobItem'
+    /v1/admin/jobs/delete:
+        post:
+            tags:
+                - AdminService
+            operationId: AdminService_DeleteJob
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/job.v1.AdminDeleteJobRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/admin.v1.DeleteReply'
+    /v1/admin/jobs/list:
+        post:
+            tags:
+                - AdminService
+            operationId: AdminService_ListJobs
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/job.v1.AdminListJobsRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/job.v1.AdminListJobsReply'
+    /v1/admin/jobs/open-by-ticket:
+        post:
+            tags:
+                - AdminService
+            description: Public ticket-gated job detail endpoint (no admin JWT required).
+            operationId: AdminService_OpenJobByTicket
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/push.v1.AdminOpenJobByTicketRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/push.v1.AdminOpenJobByTicketReply'
+    /v1/admin/jobs/push-batches:
+        post:
+            tags:
+                - AdminService
+            operationId: AdminService_ListJobPushBatches
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/push.v1.AdminListJobPushBatchesRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/push.v1.AdminListJobPushBatchesReply'
+    /v1/admin/jobs/push-stats:
+        post:
+            tags:
+                - AdminService
+            operationId: AdminService_GetJobPushStats
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/push.v1.AdminGetJobPushStatsRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/push.v1.AdminGetJobPushStatsReply'
+    /v1/admin/jobs/update:
+        post:
+            tags:
+                - AdminService
+            operationId: AdminService_UpdateJob
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/job.v1.AdminUpdateJobRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/job.v1.JobItem'
+    /v1/admin/skills/existing:
+        post:
+            tags:
+                - AdminService
+            operationId: AdminService_ListExistingSkills
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/skill.v1.AdminListExistingSkillsRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/skill.v1.AdminListExistingSkillsReply'
+    /v1/admin/users/filter-by-skills:
+        post:
+            tags:
+                - AdminService
+            operationId: AdminService_FilterUsersBySkills
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/skill.v1.AdminFilterUsersBySkillsRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/skill.v1.AdminFilterUsersBySkillsReply'
+    /v1/admin/users/list:
+        post:
+            tags:
+                - AdminService
+            operationId: AdminService_ListUsers
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/skill.v1.AdminListUsersRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/skill.v1.AdminListUsersReply'
+    /v1/admin/users/matches:
+        post:
+            tags:
+                - AdminService
+            operationId: AdminService_ListUserJobMatches
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/job.v1.AdminListUserJobMatchesRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/job.v1.ListMatchedJobsReply'
+    /v1/admin/users/profile:
+        post:
+            tags:
+                - AdminService
+            operationId: AdminService_GetUserSkillProfile
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/skill.v1.AdminGetUserSkillProfileRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/skill.v1.GetSkillProfileReply'
+    /v1/admin/users/reports:
+        post:
+            tags:
+                - AdminService
+            operationId: AdminService_ListUserSkillReports
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/skill.v1.AdminListUserSkillReportsRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/skill.v1.AdminListUserSkillReportsReply'
+    /v1/auth/device/code:
+        post:
+            tags:
+                - AuthService
+            operationId: AuthService_CreateDeviceCode
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/auth.v1.CreateDeviceCodeRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/auth.v1.CreateDeviceCodeReply'
+    /v1/auth/device/register:
+        post:
+            tags:
+                - AuthService
+            operationId: AuthService_RegisterDevice
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/auth.v1.RegisterDeviceRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/auth.v1.RegisterDeviceReply'
+    /v1/auth/device/token:
+        post:
+            tags:
+                - AuthService
+            operationId: AuthService_PollDeviceToken
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/auth.v1.PollDeviceTokenRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/auth.v1.PollDeviceTokenReply'
+    /v1/auth/me:
+        get:
+            tags:
+                - AuthService
+            operationId: AuthService_GetCurrentUser
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/auth.v1.GetCurrentUserReply'
+    /v1/jobs/digest:
+        get:
+            tags:
+                - JobService
+            operationId: JobService_GetDailyDigest
+            parameters:
+                - name: limit
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: ack
+                  in: query
+                  schema:
+                    type: boolean
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/job.v1.GetDailyDigestReply'
+    /v1/jobs/matches:
+        get:
+            tags:
+                - JobService
+            operationId: JobService_ListMatchedJobs
+            parameters:
+                - name: pageSize
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: pageOffset
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: city
+                  in: query
+                  schema:
+                    type: string
+                - name: remoteOnly
+                  in: query
+                  schema:
+                    type: boolean
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/job.v1.ListMatchedJobsReply'
+    /v1/jobs/{jobId}:
+        get:
+            tags:
+                - JobService
+            operationId: JobService_GetJob
+            parameters:
+                - name: jobId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/job.v1.JobItem'
+    /v1/jobs/{jobId}/feedback:
+        post:
+            tags:
+                - JobService
+            operationId: JobService_SubmitJobFeedback
+            parameters:
+                - name: jobId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/job.v1.SubmitJobFeedbackRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content: {}
+    /v1/preferences:
+        get:
+            tags:
+                - PushService
+            operationId: PushService_GetPreference
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/push.v1.Preference'
+        patch:
+            tags:
+                - PushService
+            operationId: PushService_UpdatePreference
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/push.v1.UpdatePreferenceRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/push.v1.Preference'
+    /v1/push/channels/test:
+        post:
+            tags:
+                - PushService
+            operationId: PushService_TestPushChannel
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/push.v1.TestPushChannelRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/push.v1.TestPushChannelReply'
+    /v1/push/deliveries:
+        get:
+            tags:
+                - PushService
+            operationId: PushService_ListDeliveries
+            parameters:
+                - name: pageSize
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: pageOffset
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: channelType
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/push.v1.ListDeliveriesReply'
+    /v1/push/trigger:
+        post:
+            tags:
+                - PushService
+            operationId: PushService_TriggerPush
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/push.v1.TriggerPushRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/push.v1.TriggerPushReply'
+    /v1/skills/profile:
+        get:
+            tags:
+                - SkillService
+            operationId: SkillService_GetSkillProfile
+            parameters:
+                - name: windowDays
+                  in: query
+                  schema:
+                    type: integer
+                    format: int32
+                - name: originFilter
+                  in: query
+                  schema:
+                    type: string
+                - name: agentFilter
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/skill.v1.GetSkillProfileReply'
+    /v1/skills/profile/items/{keyword}:
+        patch:
+            tags:
+                - SkillService
+            operationId: SkillService_UpdateSkillItem
+            parameters:
+                - name: keyword
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/skill.v1.UpdateSkillItemRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/skill.v1.SkillProfileItem'
+    /v1/skills/reports:
+        post:
+            tags:
+                - SkillService
+            operationId: SkillService_ReportDailySkills
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/skill.v1.ReportDailySkillsRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/skill.v1.ReportDailySkillsReply'
+components:
+    schemas:
+        admin.v1.AdminAccount:
+            type: object
+            properties:
+                adminId:
+                    type: string
+                username:
+                    type: string
+                displayName:
+                    type: string
+                role:
+                    type: string
+                permissions:
+                    type: array
+                    items:
+                        type: string
+                enabled:
+                    type: boolean
+                createdAt:
+                    type: string
+                    format: date-time
+                updatedAt:
+                    type: string
+                    format: date-time
+        admin.v1.AdminLoginReply:
+            type: object
+            properties:
+                accessToken:
+                    type: string
+                expiresAt:
+                    type: string
+                    format: date-time
+                account:
+                    $ref: '#/components/schemas/admin.v1.AdminAccount'
+        admin.v1.AdminLoginRequest:
+            type: object
+            properties:
+                username:
+                    type: string
+                password:
+                    type: string
+        admin.v1.AuditLogItem:
+            type: object
+            properties:
+                id:
+                    type: string
+                adminId:
+                    type: string
+                username:
+                    type: string
+                action:
+                    type: string
+                targetId:
+                    type: string
+                summary:
+                    type: string
+                ip:
+                    type: string
+                createdAt:
+                    type: string
+                    format: date-time
+        admin.v1.DeleteReply:
+            type: object
+            properties:
+                deleted:
+                    type: boolean
+        admin.v1.GetAdminMeRequest:
+            type: object
+            properties: {}
+        admin.v1.ListAdminAccountsReply:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/admin.v1.AdminAccount'
+                total:
+                    type: integer
+                    format: int32
+        admin.v1.ListAdminAccountsRequest:
+            type: object
+            properties:
+                pageSize:
+                    type: integer
+                    format: int32
+                pageOffset:
+                    type: integer
+                    format: int32
+        admin.v1.ListAuditLogsReply:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/admin.v1.AuditLogItem'
+                total:
+                    type: integer
+                    format: int32
+        admin.v1.ListAuditLogsRequest:
+            type: object
+            properties:
+                action:
+                    type: string
+                adminId:
+                    type: string
+                pageSize:
+                    type: integer
+                    format: int32
+                pageOffset:
+                    type: integer
+                    format: int32
+        admin.v1.UpsertAdminAccountRequest:
+            type: object
+            properties:
+                username:
+                    type: string
+                displayName:
+                    type: string
+                password:
+                    type: string
+                role:
+                    type: string
+                enabled:
+                    type: boolean
+        auth.v1.CreateDeviceCodeReply:
+            type: object
+            properties:
+                deviceCode:
+                    type: string
+                userCode:
+                    type: string
+                verifyUrl:
+                    type: string
+                expiresAt:
+                    type: string
+                    format: date-time
+                intervalSeconds:
+                    type: integer
+                    format: int32
+        auth.v1.CreateDeviceCodeRequest:
+            type: object
+            properties:
+                deviceId:
+                    type: string
+                suggestedEmail:
+                    type: string
+        auth.v1.GetCurrentUserReply:
+            type: object
+            properties:
+                userId:
+                    type: string
+                email:
+                    type: string
+                isGuest:
+                    type: boolean
+                createdAt:
+                    type: string
+                    format: date-time
+        auth.v1.PollDeviceTokenReply:
+            type: object
+            properties:
+                ready:
+                    type: boolean
+                userId:
+                    type: string
+                email:
+                    type: string
+                accessToken:
+                    type: string
+                mergedGuestData:
+                    type: boolean
+        auth.v1.PollDeviceTokenRequest:
+            type: object
+            properties:
+                deviceCode:
+                    type: string
+                deviceId:
+                    type: string
+        auth.v1.RegisterDeviceReply:
+            type: object
+            properties:
+                userId:
+                    type: string
+                deviceId:
+                    type: string
+                accessToken:
+                    type: string
+                isGuest:
+                    type: boolean
+        auth.v1.RegisterDeviceRequest:
+            type: object
+            properties:
+                deviceId:
+                    type: string
+                deviceName:
+                    type: string
+                os:
+                    type: string
+        job.v1.AdminBatchImportJobsReply:
+            type: object
+            properties:
+                importedCount:
+                    type: integer
+                    format: int32
+                skippedCount:
+                    type: integer
+                    format: int32
+        job.v1.AdminBatchImportJobsRequest:
+            type: object
+            properties:
+                jobs:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/job.v1.AdminCreateJobRequest'
+        job.v1.AdminCreateJobRequest:
+            type: object
+            properties:
+                source:
+                    type: string
+                externalId:
+                    type: string
+                title:
+                    type: string
+                company:
+                    type: string
+                city:
+                    type: string
+                remote:
+                    type: boolean
+                salaryMinK:
+                    type: integer
+                    format: int32
+                salaryMaxK:
+                    type: integer
+                    format: int32
+                url:
+                    type: string
+                description:
+                    type: string
+                tags:
+                    type: array
+                    items:
+                        type: string
+                status:
+                    type: string
+        job.v1.AdminDeleteJobRequest:
+            type: object
+            properties:
+                jobId:
+                    type: string
+        job.v1.AdminListJobsReply:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/job.v1.JobItem'
+                total:
+                    type: integer
+                    format: int32
+        job.v1.AdminListJobsRequest:
+            type: object
+            properties:
+                query:
+                    type: string
+                status:
+                    type: string
+                source:
+                    type: string
+                pageSize:
+                    type: integer
+                    format: int32
+                pageOffset:
+                    type: integer
+                    format: int32
+        job.v1.AdminListUserJobMatchesRequest:
+            type: object
+            properties:
+                userId:
+                    type: string
+                pageSize:
+                    type: integer
+                    format: int32
+                pageOffset:
+                    type: integer
+                    format: int32
+        job.v1.AdminUpdateJobRequest:
+            type: object
+            properties:
+                jobId:
+                    type: string
+                title:
+                    type: string
+                company:
+                    type: string
+                city:
+                    type: string
+                remote:
+                    type: boolean
+                salaryMinK:
+                    type: integer
+                    format: int32
+                salaryMaxK:
+                    type: integer
+                    format: int32
+                url:
+                    type: string
+                description:
+                    type: string
+                tags:
+                    type: array
+                    items:
+                        type: string
+                status:
+                    type: string
+                updateMask:
+                    type: string
+                    format: field-mask
+        job.v1.GetDailyDigestReply:
+            type: object
+            properties:
+                summary:
+                    type: string
+                jobs:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/job.v1.MatchedJobItem'
+                unreadCount:
+                    type: integer
+                    format: int32
+        job.v1.JobItem:
+            type: object
+            properties:
+                jobId:
+                    type: string
+                source:
+                    type: string
+                externalId:
+                    type: string
+                title:
+                    type: string
+                company:
+                    type: string
+                city:
+                    type: string
+                remote:
+                    type: boolean
+                salaryMinK:
+                    type: integer
+                    format: int32
+                salaryMaxK:
+                    type: integer
+                    format: int32
+                url:
+                    type: string
+                description:
+                    type: string
+                tags:
+                    type: array
+                    items:
+                        type: string
+                status:
+                    type: string
+                publishedAt:
+                    type: string
+                    format: date-time
+                createdAt:
+                    type: string
+                    format: date-time
+                updatedAt:
+                    type: string
+                    format: date-time
+        job.v1.ListMatchedJobsReply:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/job.v1.MatchedJobItem'
+                total:
+                    type: integer
+                    format: int32
+        job.v1.MatchedJobItem:
+            type: object
+            properties:
+                job:
+                    $ref: '#/components/schemas/job.v1.JobItem'
+                score:
+                    type: number
+                    format: double
+                matchedKeywords:
+                    type: array
+                    items:
+                        type: string
+                missingKeywords:
+                    type: array
+                    items:
+                        type: string
+                feedbackAction:
+                    type: string
+                matchedAt:
+                    type: string
+                    format: date-time
+                detailUrl:
+                    type: string
+                openTicket:
+                    type: string
+        job.v1.SubmitJobFeedbackRequest:
+            type: object
+            properties:
+                jobId:
+                    type: string
+                action:
+                    type: string
+                reason:
+                    type: string
+        push.v1.AdminAckAutoPushTaskRequest:
+            type: object
+            properties:
+                taskId:
+                    type: string
+        push.v1.AdminBatchPushJobReply:
+            type: object
+            properties:
+                targetUserCount:
+                    type: integer
+                    format: int32
+                notificationCount:
+                    type: integer
+                    format: int32
+                deliveryCount:
+                    type: integer
+                    format: int32
+                reachedCount:
+                    type: integer
+                    format: int32
+                channels:
+                    type: array
+                    items:
+                        type: string
+                deliveries:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/push.v1.NotificationDelivery'
+                task:
+                    $ref: '#/components/schemas/push.v1.AutoPushTaskStatus'
+        push.v1.AdminBatchPushJobRequest:
+            type: object
+            properties:
+                jobId:
+                    type: string
+                filters:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/push.v1.SkillTierFilter'
+                userIds:
+                    type: array
+                    items:
+                        type: string
+                operatorName:
+                    type: string
+        push.v1.AdminGetAutoPushTaskRequest:
+            type: object
+            properties: {}
+        push.v1.AdminGetJobPushStatsReply:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/push.v1.JobPushStatItem'
+        push.v1.AdminGetJobPushStatsRequest:
+            type: object
+            properties:
+                jobIds:
+                    type: array
+                    items:
+                        type: string
+        push.v1.AdminListJobPushBatchesReply:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/push.v1.JobPushBatchItem'
+                total:
+                    type: integer
+                    format: int32
+        push.v1.AdminListJobPushBatchesRequest:
+            type: object
+            properties:
+                jobId:
+                    type: string
+                pageSize:
+                    type: integer
+                    format: int32
+                pageOffset:
+                    type: integer
+                    format: int32
+        push.v1.AdminOpenJobByTicketReply:
+            type: object
+            properties:
+                valid:
+                    type: boolean
+                firstOpen:
+                    type: boolean
+                reason:
+                    type: string
+                jobId:
+                    type: string
+                title:
+                    type: string
+                company:
+                    type: string
+                city:
+                    type: string
+                remote:
+                    type: boolean
+                salaryMinK:
+                    type: integer
+                    format: int32
+                salaryMaxK:
+                    type: integer
+                    format: int32
+                url:
+                    type: string
+                description:
+                    type: string
+                tags:
+                    type: array
+                    items:
+                        type: string
+                status:
+                    type: string
+                publishedAt:
+                    type: string
+                    format: date-time
+                openedAt:
+                    type: string
+                    format: date-time
+        push.v1.AdminOpenJobByTicketRequest:
+            type: object
+            properties:
+                ticket:
+                    type: string
+        push.v1.AdminStartAutoPushJobRequest:
+            type: object
+            properties:
+                jobId:
+                    type: string
+                minScore:
+                    type: number
+                    format: double
+                operatorName:
+                    type: string
+        push.v1.AutoPushTaskStatus:
+            type: object
+            properties:
+                hasTask:
+                    type: boolean
+                taskId:
+                    type: string
+                jobId:
+                    type: string
+                jobTitle:
+                    type: string
+                jobCompany:
+                    type: string
+                status:
+                    type: string
+                    description: idle | matching | pushing | completed | failed
+                minScore:
+                    type: number
+                    format: double
+                matchedUsers:
+                    type: integer
+                    format: int32
+                processedUsers:
+                    type: integer
+                    format: int32
+                successUsers:
+                    type: integer
+                    format: int32
+                deliveryCount:
+                    type: integer
+                    format: int32
+                reachedCount:
+                    type: integer
+                    format: int32
+                channels:
+                    type: array
+                    items:
+                        type: string
+                message:
+                    type: string
+                startedAt:
+                    type: string
+                    format: date-time
+                finishedAt:
+                    type: string
+                    format: date-time
+                mode:
+                    type: string
+                    description: auto | manual
+                operatorName:
+                    type: string
+        push.v1.JobPushBatchItem:
+            type: object
+            properties:
+                batchId:
+                    type: string
+                jobId:
+                    type: string
+                mode:
+                    type: string
+                operatorName:
+                    type: string
+                status:
+                    type: string
+                targetUsers:
+                    type: integer
+                    format: int32
+                successUsers:
+                    type: integer
+                    format: int32
+                openedUsers:
+                    type: integer
+                    format: int32
+                deliveryCount:
+                    type: integer
+                    format: int32
+                reachedCount:
+                    type: integer
+                    format: int32
+                openRate:
+                    type: number
+                    format: double
+                channels:
+                    type: array
+                    items:
+                        type: string
+                filterSummary:
+                    type: string
+                startedAt:
+                    type: string
+                    format: date-time
+                finishedAt:
+                    type: string
+                    format: date-time
+        push.v1.JobPushStatItem:
+            type: object
+            properties:
+                jobId:
+                    type: string
+                pushedCount:
+                    type: integer
+                    format: int32
+                openedCount:
+                    type: integer
+                    format: int32
+                openRate:
+                    type: number
+                    format: double
+        push.v1.ListDeliveriesReply:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/push.v1.NotificationDelivery'
+                total:
+                    type: integer
+                    format: int32
+        push.v1.NotificationDelivery:
+            type: object
+            properties:
+                id:
+                    type: string
+                notificationId:
+                    type: string
+                channelType:
+                    type: string
+                target:
+                    type: string
+                status:
+                    type: string
+                isReached:
+                    type: boolean
+                attemptCount:
+                    type: integer
+                    format: int32
+                externalMsgId:
+                    type: string
+                lastError:
+                    type: string
+                reachedAt:
+                    type: string
+                    format: date-time
+        push.v1.Preference:
+            type: object
+            properties:
+                userId:
+                    type: string
+                cities:
+                    type: array
+                    items:
+                        type: string
+                minSalaryK:
+                    type: integer
+                    format: int32
+                remoteOnly:
+                    type: boolean
+                dailyLimit:
+                    type: integer
+                    format: int32
+                quietHours:
+                    type: string
+                channels:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/push.v1.PushChannelConfig'
+                updatedAt:
+                    type: string
+                    format: date-time
+        push.v1.PushChannelConfig:
+            type: object
+            properties:
+                channelType:
+                    type: string
+                target:
+                    type: string
+                enabled:
+                    type: boolean
+                minScore:
+                    type: number
+                    format: double
+        push.v1.SkillTierFilter:
+            type: object
+            properties:
+                keyword:
+                    type: string
+                level:
+                    type: string
+        push.v1.TestPushChannelReply:
+            type: object
+            properties:
+                ok:
+                    type: boolean
+                message:
+                    type: string
+                externalMsgId:
+                    type: string
+        push.v1.TestPushChannelRequest:
+            type: object
+            properties:
+                channelType:
+                    type: string
+                target:
+                    type: string
+        push.v1.TriggerPushReply:
+            type: object
+            properties:
+                notificationCount:
+                    type: integer
+                    format: int32
+                reachedCount:
+                    type: integer
+                    format: int32
+                deliveries:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/push.v1.NotificationDelivery'
+        push.v1.TriggerPushRequest:
+            type: object
+            properties:
+                dryRun:
+                    type: boolean
+        push.v1.UpdatePreferenceRequest:
+            type: object
+            properties:
+                cities:
+                    type: array
+                    items:
+                        type: string
+                minSalaryK:
+                    type: integer
+                    format: int32
+                remoteOnly:
+                    type: boolean
+                dailyLimit:
+                    type: integer
+                    format: int32
+                quietHours:
+                    type: string
+                channels:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/push.v1.PushChannelConfig'
+                updateMask:
+                    type: string
+                    format: field-mask
+        skill.v1.AdminFilterUsersBySkillsReply:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/skill.v1.FilteredUserItem'
+                total:
+                    type: integer
+                    format: int32
+        skill.v1.AdminFilterUsersBySkillsRequest:
+            type: object
+            properties:
+                filters:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/skill.v1.SkillLevelFilter'
+                pageSize:
+                    type: integer
+                    format: int32
+                pageOffset:
+                    type: integer
+                    format: int32
+        skill.v1.AdminGetUserSkillProfileRequest:
+            type: object
+            properties:
+                userId:
+                    type: string
+                windowDays:
+                    type: integer
+                    format: int32
+                originFilter:
+                    type: string
+        skill.v1.AdminListAgentsReply:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/skill.v1.AgentInfo'
+                total:
+                    type: integer
+                    format: int32
+        skill.v1.AdminListAgentsRequest:
+            type: object
+            properties:
+                includeDisabled:
+                    type: boolean
+        skill.v1.AdminListExistingSkillsReply:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/skill.v1.ExistingSkillOption'
+                total:
+                    type: integer
+                    format: int32
+        skill.v1.AdminListExistingSkillsRequest:
+            type: object
+            properties:
+                query:
+                    type: string
+        skill.v1.AdminListUserSkillReportsReply:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/skill.v1.SkillReportSnapshot'
+                total:
+                    type: integer
+                    format: int32
+        skill.v1.AdminListUserSkillReportsRequest:
+            type: object
+            properties:
+                userId:
+                    type: string
+                pageSize:
+                    type: integer
+                    format: int32
+                pageOffset:
+                    type: integer
+                    format: int32
+        skill.v1.AdminListUsersReply:
+            type: object
+            properties:
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/skill.v1.AdminUserSummary'
+                total:
+                    type: integer
+                    format: int32
+        skill.v1.AdminListUsersRequest:
+            type: object
+            properties:
+                query:
+                    type: string
+                pageSize:
+                    type: integer
+                    format: int32
+                pageOffset:
+                    type: integer
+                    format: int32
+        skill.v1.AdminUpsertAgentRequest:
+            type: object
+            properties:
+                agentId:
+                    type: string
+                displayName:
+                    type: string
+                icon:
+                    type: string
+                enabled:
+                    type: boolean
+                sortOrder:
+                    type: integer
+                    format: int32
+        skill.v1.AdminUserSummary:
+            type: object
+            properties:
+                userId:
+                    type: string
+                email:
+                    type: string
+                isGuest:
+                    type: boolean
+                skillCount:
+                    type: integer
+                    format: int32
+                activeAgents:
+                    type: array
+                    items:
+                        type: string
+                lastActiveAt:
+                    type: string
+                    format: date-time
+                createdAt:
+                    type: string
+                    format: date-time
+        skill.v1.AgentInfo:
+            type: object
+            properties:
+                agentId:
+                    type: string
+                displayName:
+                    type: string
+                icon:
+                    type: string
+                enabled:
+                    type: boolean
+                sortOrder:
+                    type: integer
+                    format: int32
+                activeUsers:
+                    type: integer
+                    format: int32
+                updatedAt:
+                    type: string
+                    format: date-time
+        skill.v1.ExistingSkillOption:
+            type: object
+            properties:
+                keyword:
+                    type: string
+                category:
+                    type: string
+                userCount:
+                    type: integer
+                    format: int32
+                totalHits:
+                    type: integer
+                    format: int32
+        skill.v1.FilteredUserItem:
+            type: object
+            properties:
+                userId:
+                    type: string
+                email:
+                    type: string
+                isGuest:
+                    type: boolean
+                skillCount:
+                    type: integer
+                    format: int32
+                activeAgents:
+                    type: array
+                    items:
+                        type: string
+                matchedSkills:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/skill.v1.MatchedSkillHit'
+                lastActiveAt:
+                    type: string
+                    format: date-time
+        skill.v1.GetSkillProfileReply:
+            type: object
+            properties:
+                userId:
+                    type: string
+                topSkills:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/skill.v1.SkillProfileItem'
+                updatedAt:
+                    type: string
+                    format: date-time
+        skill.v1.MatchedSkillHit:
+            type: object
+            properties:
+                keyword:
+                    type: string
+                totalHits:
+                    type: integer
+                    format: int32
+                level:
+                    type: string
+                rank:
+                    type: integer
+                    format: int32
+                totalUsers:
+                    type: integer
+                    format: int32
+        skill.v1.ReportDailySkillsReply:
+            type: object
+            properties:
+                reportId:
+                    type: string
+                acceptedItems:
+                    type: integer
+                    format: int32
+                updatedAt:
+                    type: string
+                    format: date-time
+        skill.v1.ReportDailySkillsRequest:
+            type: object
+            properties:
+                deviceId:
+                    type: string
+                reportDate:
+                    type: string
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/skill.v1.SkillReportItemInput'
+        skill.v1.SkillLevelFilter:
+            type: object
+            properties:
+                keyword:
+                    type: string
+                level:
+                    type: string
+        skill.v1.SkillProfileItem:
+            type: object
+            properties:
+                keyword:
+                    type: string
+                category:
+                    type: string
+                score7d:
+                    type: number
+                    format: double
+                score30d:
+                    type: number
+                    format: double
+                totalHits:
+                    type: integer
+                    format: int32
+                sourceBreakdown:
+                    type: object
+                    additionalProperties:
+                        type: integer
+                        format: int32
+                originBreakdown:
+                    type: object
+                    additionalProperties:
+                        type: integer
+                        format: int32
+                trend:
+                    type: string
+                pinned:
+                    type: boolean
+                muted:
+                    type: boolean
+                firstSeenAt:
+                    type: string
+                    format: date-time
+                lastSeenAt:
+                    type: string
+                    format: date-time
+        skill.v1.SkillReportItemInput:
+            type: object
+            properties:
+                keyword:
+                    type: string
+                category:
+                    type: string
+                sourceAgent:
+                    type: string
+                origin:
+                    type: integer
+                    format: enum
+                count:
+                    type: integer
+                    format: int32
+                weight:
+                    type: number
+                    format: double
+        skill.v1.SkillReportSnapshot:
+            type: object
+            properties:
+                reportId:
+                    type: string
+                userId:
+                    type: string
+                deviceId:
+                    type: string
+                reportDate:
+                    type: string
+                sourceAgents:
+                    type: array
+                    items:
+                        type: string
+                totalHits:
+                    type: integer
+                    format: int32
+                items:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/skill.v1.SkillReportItemInput'
+                updatedAt:
+                    type: string
+                    format: date-time
+        skill.v1.UpdateSkillItemRequest:
+            type: object
+            properties:
+                keyword:
+                    type: string
+                pinned:
+                    type: boolean
+                muted:
+                    type: boolean
+                updateMask:
+                    type: string
+                    format: field-mask
+tags:
+    - name: AdminService
+      description: |-
+        AdminService exposes BFF RPCs consumed by web/admin via HTTP POST with
+         serialized binary Protobuf payloads (Content-Type: application/proto).
+    - name: AuthService
+    - name: JobService
+    - name: PushService
+    - name: SkillService

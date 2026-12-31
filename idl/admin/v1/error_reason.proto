@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package admin.v1;
+
+import "errors/errors.proto";
+
+option go_package = "github.com/atreus-go/idl/admin/v1;v1";
+
+enum AdminErrorReason {
+  option (errors.default_code) = 500;
+
+  ADMIN_ERROR_REASON_UNSPECIFIED = 0;
+  INVALID_CREDENTIALS = 1 [(errors.code) = 401];
+  FORBIDDEN = 2 [(errors.code) = 403];
+  ADMIN_NOT_FOUND = 3 [(errors.code) = 404];
+  ADMIN_ALREADY_EXISTS = 4 [(errors.code) = 409];
+}

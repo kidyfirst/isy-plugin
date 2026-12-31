@@ -1,0 +1,8 @@
+{
+  "localDir": "../../idl",
+  "includeDirs": ["../../idl/third_party"],
+  "fileList": ["admin/v1/admin.proto"],
+  "protoOutDir": "./src/generated/proto",
+  "serviceOutDir": "./src/generated/services",
+  "runtimeImportPath": "@isy/pb-to-ts"
+}

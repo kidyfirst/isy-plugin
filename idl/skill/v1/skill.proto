@@ -1,0 +1,231 @@
+syntax = "proto3";
+
+package skill.v1;
+
+import "google/api/annotations.proto";
+import "google/protobuf/field_mask.proto";
+import "google/protobuf/timestamp.proto";
+import "validate/validate.proto";
+
+option go_package = "github.com/atreus-go/idl/skill/v1;v1";
+
+// SkillOrigin distinguishes whether a keyword was initiated by the user,
+// evidenced by a real tool action, or emitted in the LLM response.
+enum SkillOrigin {
+  SKILL_ORIGIN_UNSPECIFIED = 0;
+  SKILL_ORIGIN_USER_PROMPT = 1;
+  SKILL_ORIGIN_TOOL_ACTION = 2;
+  SKILL_ORIGIN_ASSISTANT_OUTPUT = 3;
+}
+
+service SkillService {
+  rpc ReportDailySkills(ReportDailySkillsRequest) returns (ReportDailySkillsReply) {
+    option (google.api.http) = {
+      post: "/v1/skills/reports"
+      body: "*"
+    };
+  }
+
+  rpc GetSkillProfile(GetSkillProfileRequest) returns (GetSkillProfileReply) {
+    option (google.api.http) = {
+      get: "/v1/skills/profile"
+    };
+  }
+
+  rpc UpdateSkillItem(UpdateSkillItemRequest) returns (SkillProfileItem) {
+    option (google.api.http) = {
+      patch: "/v1/skills/profile/items/{keyword}"
+      body: "*"
+    };
+  }
+
+  // Internal gRPC-only RPCs consumed by app/admin.
+  rpc AdminListUsers(AdminListUsersRequest) returns (AdminListUsersReply);
+  rpc AdminGetUserSkillProfile(AdminGetUserSkillProfileRequest) returns (GetSkillProfileReply);
+  rpc AdminListUserSkillReports(AdminListUserSkillReportsRequest) returns (AdminListUserSkillReportsReply);
+  rpc AdminListAgents(AdminListAgentsRequest) returns (AdminListAgentsReply);
+  rpc AdminUpsertAgent(AdminUpsertAgentRequest) returns (AgentInfo);
+  rpc AdminListExistingSkills(AdminListExistingSkillsRequest) returns (AdminListExistingSkillsReply);
+  rpc AdminFilterUsersBySkills(AdminFilterUsersBySkillsRequest) returns (AdminFilterUsersBySkillsReply);
+}
+
+message SkillReportItemInput {
+  string keyword = 1 [(validate.rules).string = {min_len: 1, max_len: 64}];
+  string category = 2 [(validate.rules).string = {min_len: 1, max_len: 32}];
+  string source_agent = 3 [(validate.rules).string = {pattern: "^[a-z][a-z0-9_-]{1,31}$"}];
+  SkillOrigin origin = 4 [(validate.rules).enum = {defined_only: true, not_in: [0]}];
+  int32 count = 5 [(validate.rules).int32 = {gt: 0, lte: 100000}];
+  double weight = 6 [(validate.rules).double = {gte: 0, lte: 10}];
+}
+
+message ReportDailySkillsRequest {
+  string device_id = 1 [(validate.rules).string = {min_len: 8, max_len: 64}];
+  string report_date = 2 [(validate.rules).string = {pattern: "^\\d{4}-\\d{2}-\\d{2}$"}];
+  repeated SkillReportItemInput items = 3 [(validate.rules).repeated = {min_items: 1, max_items: 500}];
+}
+
+message ReportDailySkillsReply {
+  int64 report_id = 1;
+  int32 accepted_items = 2;
+  google.protobuf.Timestamp updated_at = 3;
+}
+
+message GetSkillProfileRequest {
+  int32 window_days = 1 [(validate.rules).int32 = {in: [0, 7, 30, 90]}];
+  string origin_filter = 2 [(validate.rules).string = {max_len: 32}];
+  string agent_filter = 3 [(validate.rules).string = {max_len: 32}];
+}
+
+message SkillProfileItem {
+  string keyword = 1;
+  string category = 2;
+  double score_7d = 3;
+  double score_30d = 4;
+  int32 total_hits = 5;
+  map<string, int32> source_breakdown = 6;
+  map<string, int32> origin_breakdown = 7;
+  string trend = 8;
+  bool pinned = 9;
+  bool muted = 10;
+  google.protobuf.Timestamp first_seen_at = 11;
+  google.protobuf.Timestamp last_seen_at = 12;
+}
+
+message GetSkillProfileReply {
+  string user_id = 1;
+  repeated SkillProfileItem top_skills = 2;
+  google.protobuf.Timestamp updated_at = 3;
+}
+
+message UpdateSkillItemRequest {
+  string keyword = 1 [(validate.rules).string = {min_len: 1, max_len: 64}];
+  bool pinned = 2;
+  bool muted = 3;
+  google.protobuf.FieldMask update_mask = 4;
+}
+
+message AdminUserSummary {
+  string user_id = 1;
+  string email = 2;
+  bool is_guest = 3;
+  int32 skill_count = 4;
+  repeated string active_agents = 5;
+  google.protobuf.Timestamp last_active_at = 6;
+  google.protobuf.Timestamp created_at = 7;
+}
+
+message AdminListUsersRequest {
+  string query = 1 [(validate.rules).string = {max_len: 128}];
+  int32 page_size = 2 [(validate.rules).int32 = {gte: 0, lte: 100}];
+  int32 page_offset = 3 [(validate.rules).int32 = {gte: 0}];
+}
+
+message AdminListUsersReply {
+  repeated AdminUserSummary items = 1;
+  int32 total = 2;
+}
+
+message AdminGetUserSkillProfileRequest {
+  string user_id = 1 [(validate.rules).string = {min_len: 1, max_len: 64}];
+  int32 window_days = 2 [(validate.rules).int32 = {in: [0, 7, 30, 90]}];
+  string origin_filter = 3 [(validate.rules).string = {max_len: 32}];
+}
+
+message SkillReportSnapshot {
+  int64 report_id = 1;
+  string user_id = 2;
+  string device_id = 3;
+  string report_date = 4;
+  repeated string source_agents = 5;
+  int32 total_hits = 6;
+  repeated SkillReportItemInput items = 7;
+  google.protobuf.Timestamp updated_at = 8;
+}
+
+message AdminListUserSkillReportsRequest {
+  string user_id = 1 [(validate.rules).string = {min_len: 1, max_len: 64}];
+  int32 page_size = 2 [(validate.rules).int32 = {gte: 0, lte: 100}];
+  int32 page_offset = 3 [(validate.rules).int32 = {gte: 0}];
+}
+
+message AdminListUserSkillReportsReply {
+  repeated SkillReportSnapshot items = 1;
+  int32 total = 2;
+}
+
+message AgentInfo {
+  string agent_id = 1;
+  string display_name = 2;
+  string icon = 3;
+  bool enabled = 4;
+  int32 sort_order = 5;
+  int32 active_users = 6;
+  google.protobuf.Timestamp updated_at = 7;
+}
+
+message AdminListAgentsRequest {
+  bool include_disabled = 1;
+}
+
+message AdminListAgentsReply {
+  repeated AgentInfo items = 1;
+  int32 total = 2;
+}
+
+message AdminUpsertAgentRequest {
+  string agent_id = 1 [(validate.rules).string = {pattern: "^[a-z][a-z0-9_-]{1,31}$"}];
+  string display_name = 2 [(validate.rules).string = {min_len: 1, max_len: 64}];
+  string icon = 3 [(validate.rules).string = {max_len: 128}];
+  bool enabled = 4;
+  int32 sort_order = 5;
+}
+
+message ExistingSkillOption {
+  string keyword = 1;
+  string category = 2;
+  int32 user_count = 3;
+  int32 total_hits = 4;
+}
+
+message AdminListExistingSkillsRequest {
+  string query = 1 [(validate.rules).string = {max_len: 64}];
+}
+
+message AdminListExistingSkillsReply {
+  repeated ExistingSkillOption items = 1;
+  int32 total = 2;
+}
+
+message SkillLevelFilter {
+  string keyword = 1 [(validate.rules).string = {min_len: 1, max_len: 64}];
+  string level = 2 [(validate.rules).string = {in: ["top10", "top50", "low"]}];
+}
+
+message AdminFilterUsersBySkillsRequest {
+  repeated SkillLevelFilter filters = 1 [(validate.rules).repeated = {max_items: 50}];
+  int32 page_size = 2 [(validate.rules).int32 = {gte: 0, lte: 100}];
+  int32 page_offset = 3 [(validate.rules).int32 = {gte: 0}];
+}
+
+message MatchedSkillHit {
+  string keyword = 1;
+  int32 total_hits = 2;
+  string level = 3;
+  int32 rank = 4;
+  int32 total_users = 5;
+}
+
+message FilteredUserItem {
+  string user_id = 1;
+  string email = 2;
+  bool is_guest = 3;
+  int32 skill_count = 4;
+  repeated string active_agents = 5;
+  repeated MatchedSkillHit matched_skills = 6;
+  google.protobuf.Timestamp last_active_at = 7;
+}
+
+message AdminFilterUsersBySkillsReply {
+  repeated FilteredUserItem items = 1;
+  int32 total = 2;
+}

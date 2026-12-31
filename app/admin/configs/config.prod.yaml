@@ -1,0 +1,32 @@
+service:
+  name: admin
+  version: v0.1.0
+
+server:
+  http:
+    addr: 0.0.0.0:8001
+    timeout: 5s
+  grpc:
+    # Bind strictly to a private VPC / loopback interface, never a public IP.
+    addr: "${ADMIN_GRPC_BIND_ADDR}"
+    timeout: 5s
+
+data:
+  database:
+    driver: postgres
+    # Inject credentials via environment variables (never commit secrets):
+    # ADMIN_DB_HOST, ADMIN_DB_PORT, ADMIN_DB_USER, ADMIN_DB_PASSWORD, ADMIN_DB_NAME
+    host: "${ADMIN_DB_HOST}"
+    port: 5432
+    name: "${ADMIN_DB_NAME}"
+    username: "${ADMIN_DB_USER}"
+    password: "${ADMIN_DB_PASSWORD}"
+    dsn: "postgres://${ADMIN_DB_USER}:${ADMIN_DB_PASSWORD}@${ADMIN_DB_HOST}:${ADMIN_DB_PORT}/${ADMIN_DB_NAME}?sslmode=require"
+  init_sql: "../../deploy/sql/admin_init.sql"
+
+clients:
+  isy_grpc_endpoint: "${ISY_GRPC_ENDPOINT}"
+
+auth:
+  jwt_secret: "${ATREUS_ADMIN_JWT_SECRET}"
+  internal_service_token: "${ATREUS_INTERNAL_SERVICE_TOKEN}"

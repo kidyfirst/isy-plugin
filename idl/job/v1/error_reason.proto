@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package job.v1;
+
+import "errors/errors.proto";
+
+option go_package = "github.com/atreus-go/idl/job/v1;v1";
+
+enum JobErrorReason {
+  option (errors.default_code) = 500;
+
+  JOB_ERROR_REASON_UNSPECIFIED = 0;
+  JOB_NOT_FOUND = 1 [(errors.code) = 404];
+  INVALID_JOB_STATUS = 2 [(errors.code) = 400];
+  DUPLICATE_JOB = 3 [(errors.code) = 409];
+}

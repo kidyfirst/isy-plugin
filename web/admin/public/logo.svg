@@ -1,0 +1,71 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="it's you~ (isy) logo">
+  <defs>
+    <!-- Vivid futuristic gradients inspired by Firebase / Google Workspace / Figma icons -->
+    <linearGradient id="tipGrad" x1="108" y1="54" x2="174" y2="122" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#67E8F9"/>
+      <stop offset="52%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+    <linearGradient id="innerFingerGrad" x1="102" y1="106" x2="146" y2="196" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+    <linearGradient id="midFingerGrad" x1="76" y1="118" x2="120" y2="202" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#818CF8"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="pinkyGrad" x1="48" y1="138" x2="92" y2="202" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#EC4899"/>
+    </linearGradient>
+    <linearGradient id="thumbGrad" x1="142" y1="118" x2="212" y2="176" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="palmGrad" x1="78" y1="112" x2="188" y2="208" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#312E81"/>
+    </linearGradient>
+    <radialGradient id="tipHighlight" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(132 76) rotate(45) scale(34)">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Transparent background, tilted closed gradient shapes -->
+  <g transform="rotate(-12 128 134)">
+    <!-- Soft unifying palm shape behind fingers -->
+    <path
+      d="M72 152C72 118 98 96 132 96C166 96 196 116 196 146C196 178 168 202 126 202C90 202 72 184 72 152Z"
+      fill="url(#palmGrad)"
+    />
+
+    <!-- Outer curled finger (violet -> magenta) -->
+    <path
+      d="M66 136C79 132 93 140 97 154L104 176C108 190 100 204 86 208C72 212 58 204 54 190L48 168C44 154 52 140 66 136Z"
+      fill="url(#pinkyGrad)"
+    />
+
+    <!-- Middle curled finger (indigo -> purple) -->
+    <path
+      d="M92 120C106 116 121 124 125 138L133 166C137 180 129 195 115 199C101 203 86 195 82 181L74 153C70 139 78 124 92 120Z"
+      fill="url(#midFingerGrad)"
+    />
+
+    <!-- Inner curled finger (sky -> indigo) -->
+    <path
+      d="M120 108C135 104 150 113 154 128L161 156C165 171 156 186 141 190C126 194 111 185 107 170L100 142C96 127 105 112 120 108Z"
+      fill="url(#innerFingerGrad)"
+    />
+
+    <!-- Thumb tucked cleanly on the right (teal -> blue) -->
+    <path
+      d="M150 118C164 114 196 120 206 136C215 150 208 168 190 174C172 180 146 174 140 158C135 144 138 122 150 118Z"
+      fill="url(#thumbGrad)"
+    />
+
+    <!-- Hero closed pointing fingertip aimed right at you (cyan -> sky -> indigo) -->
+    <circle cx="144" cy="86" r="34" fill="url(#tipGrad)"/>
+    <circle cx="144" cy="86" r="34" fill="url(#tipHighlight)"/>
+  </g>
+</svg>

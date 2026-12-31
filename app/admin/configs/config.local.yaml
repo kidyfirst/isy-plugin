@@ -1,0 +1,35 @@
+service:
+  name: admin
+  version: v0.1.0
+
+server:
+  http:
+    addr: 127.0.0.1:8001
+    timeout: 5s
+  grpc:
+    addr: 127.0.0.1:9001
+    timeout: 5s
+
+data:
+  database:
+    driver: sqlite
+    host: ""
+    port: 0
+    name: "admin"
+    username: ""
+    password: ""
+    dsn: "file:./data/admin.db?_pragma=journal_mode(WAL)&_pragma=busy_timeout(5000)&_pragma=foreign_keys(1)"
+  init_sql: "../../deploy/sql/admin_init.sql"
+
+clients:
+  isy_grpc_endpoint: "127.0.0.1:9000"
+
+bootstrap:
+  # Used by `pnpm db:init` to seed the initial super_admin in local admin.db.
+  # Always inject the real password via ATREUS_BOOTSTRAP_ADMIN_PASSWORD env var (never commit).
+  admin_user: "admin"
+  admin_password: "${ATREUS_BOOTSTRAP_ADMIN_PASSWORD}"
+
+auth:
+  jwt_secret: ""
+  internal_service_token: ""

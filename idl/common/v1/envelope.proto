@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+package common.v1;
+
+option go_package = "github.com/atreus-go/idl/common/v1;v1";
+
+// ApiEnvelope is the unified HTTP response wrapper shared by all microservices.
+// For JSON responses:     {"code": 0, "msg": "success", "data": { ... }}
+// For Protobuf responses: binary-encoded ApiEnvelope with serialized `data` bytes.
+message ApiEnvelope {
+  int32 code = 1;
+  string msg = 2;
+  bytes data = 3;
+}

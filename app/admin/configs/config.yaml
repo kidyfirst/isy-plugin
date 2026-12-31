@@ -1,0 +1,26 @@
+service:
+  name: admin
+  version: v0.1.0
+
+server:
+  http:
+    addr: 0.0.0.0:8001
+    timeout: 5s
+  grpc:
+    addr: 0.0.0.0:9001
+    timeout: 5s
+
+data:
+  database:
+    driver: sqlite
+    dsn: "file:./data/admin.db?_pragma=journal_mode(WAL)&_pragma=busy_timeout(5000)&_pragma=foreign_keys(1)"
+  init_sql: "../../deploy/sql/admin_init.sql"
+
+clients:
+  isy_grpc_endpoint: "127.0.0.1:9000"
+
+auth:
+  # Override via environment variables in production:
+  # ATREUS_ADMIN_JWT_SECRET, ATREUS_INTERNAL_SERVICE_TOKEN
+  jwt_secret: ""
+  internal_service_token: ""

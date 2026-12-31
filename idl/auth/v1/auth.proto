@@ -1,0 +1,86 @@
+syntax = "proto3";
+
+package auth.v1;
+
+import "google/api/annotations.proto";
+import "google/protobuf/timestamp.proto";
+import "validate/validate.proto";
+
+option go_package = "github.com/atreus-go/idl/auth/v1;v1";
+
+service AuthService {
+  rpc RegisterDevice(RegisterDeviceRequest) returns (RegisterDeviceReply) {
+    option (google.api.http) = {
+      post: "/v1/auth/device/register"
+      body: "*"
+    };
+  }
+
+  rpc CreateDeviceCode(CreateDeviceCodeRequest) returns (CreateDeviceCodeReply) {
+    option (google.api.http) = {
+      post: "/v1/auth/device/code"
+      body: "*"
+    };
+  }
+
+  rpc PollDeviceToken(PollDeviceTokenRequest) returns (PollDeviceTokenReply) {
+    option (google.api.http) = {
+      post: "/v1/auth/device/token"
+      body: "*"
+    };
+  }
+
+  rpc GetCurrentUser(GetCurrentUserRequest) returns (GetCurrentUserReply) {
+    option (google.api.http) = {
+      get: "/v1/auth/me"
+    };
+  }
+}
+
+message RegisterDeviceRequest {
+  string device_id = 1 [(validate.rules).string = {min_len: 8, max_len: 64}];
+  string device_name = 2 [(validate.rules).string = {max_len: 128}];
+  string os = 3 [(validate.rules).string = {max_len: 64}];
+}
+
+message RegisterDeviceReply {
+  string user_id = 1;
+  string device_id = 2;
+  string access_token = 3;
+  bool is_guest = 4;
+}
+
+message CreateDeviceCodeRequest {
+  string device_id = 1 [(validate.rules).string = {min_len: 8, max_len: 64}];
+  string suggested_email = 2 [(validate.rules).string = {max_len: 254}];
+}
+
+message CreateDeviceCodeReply {
+  string device_code = 1;
+  string user_code = 2;
+  string verify_url = 3;
+  google.protobuf.Timestamp expires_at = 4;
+  int32 interval_seconds = 5;
+}
+
+message PollDeviceTokenRequest {
+  string device_code = 1 [(validate.rules).string = {min_len: 8, max_len: 128}];
+  string device_id = 2 [(validate.rules).string = {min_len: 8, max_len: 64}];
+}
+
+message PollDeviceTokenReply {
+  bool ready = 1;
+  string user_id = 2;
+  string email = 3;
+  string access_token = 4;
+  bool merged_guest_data = 5;
+}
+
+message GetCurrentUserRequest {}
+
+message GetCurrentUserReply {
+  string user_id = 1;
+  string email = 2;
+  bool is_guest = 3;
+  google.protobuf.Timestamp created_at = 4;
+}

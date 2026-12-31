@@ -1,0 +1,261 @@
+syntax = "proto3";
+
+package admin.v1;
+
+import "google/api/annotations.proto";
+import "google/protobuf/timestamp.proto";
+import "job/v1/job.proto";
+import "push/v1/push.proto";
+import "skill/v1/skill.proto";
+import "validate/validate.proto";
+
+option go_package = "github.com/atreus-go/idl/admin/v1;v1";
+
+// AdminService exposes BFF RPCs consumed by web/admin via HTTP POST with
+// serialized binary Protobuf payloads (Content-Type: application/proto).
+service AdminService {
+  rpc AdminLogin(AdminLoginRequest) returns (AdminLoginReply) {
+    option (google.api.http) = {
+      post: "/v1/admin/auth/login"
+      body: "*"
+    };
+  }
+
+  rpc GetAdminMe(GetAdminMeRequest) returns (AdminAccount) {
+    option (google.api.http) = {
+      post: "/v1/admin/auth/me"
+      body: "*"
+    };
+  }
+
+  rpc ListJobs(job.v1.AdminListJobsRequest) returns (job.v1.AdminListJobsReply) {
+    option (google.api.http) = {
+      post: "/v1/admin/jobs/list"
+      body: "*"
+    };
+  }
+
+  rpc CreateJob(job.v1.AdminCreateJobRequest) returns (job.v1.JobItem) {
+    option (google.api.http) = {
+      post: "/v1/admin/jobs/create"
+      body: "*"
+    };
+  }
+
+  rpc UpdateJob(job.v1.AdminUpdateJobRequest) returns (job.v1.JobItem) {
+    option (google.api.http) = {
+      post: "/v1/admin/jobs/update"
+      body: "*"
+    };
+  }
+
+  rpc DeleteJob(job.v1.AdminDeleteJobRequest) returns (DeleteReply) {
+    option (google.api.http) = {
+      post: "/v1/admin/jobs/delete"
+      body: "*"
+    };
+  }
+
+  rpc BatchImportJobs(job.v1.AdminBatchImportJobsRequest) returns (job.v1.AdminBatchImportJobsReply) {
+    option (google.api.http) = {
+      post: "/v1/admin/jobs/batch-import"
+      body: "*"
+    };
+  }
+
+  rpc ListUsers(skill.v1.AdminListUsersRequest) returns (skill.v1.AdminListUsersReply) {
+    option (google.api.http) = {
+      post: "/v1/admin/users/list"
+      body: "*"
+    };
+  }
+
+  rpc GetUserSkillProfile(skill.v1.AdminGetUserSkillProfileRequest) returns (skill.v1.GetSkillProfileReply) {
+    option (google.api.http) = {
+      post: "/v1/admin/users/profile"
+      body: "*"
+    };
+  }
+
+  rpc ListUserSkillReports(skill.v1.AdminListUserSkillReportsRequest) returns (skill.v1.AdminListUserSkillReportsReply) {
+    option (google.api.http) = {
+      post: "/v1/admin/users/reports"
+      body: "*"
+    };
+  }
+
+  rpc ListUserJobMatches(job.v1.AdminListUserJobMatchesRequest) returns (job.v1.ListMatchedJobsReply) {
+    option (google.api.http) = {
+      post: "/v1/admin/users/matches"
+      body: "*"
+    };
+  }
+
+  rpc ListAgents(skill.v1.AdminListAgentsRequest) returns (skill.v1.AdminListAgentsReply) {
+    option (google.api.http) = {
+      post: "/v1/admin/agents/list"
+      body: "*"
+    };
+  }
+
+  rpc UpsertAgent(skill.v1.AdminUpsertAgentRequest) returns (skill.v1.AgentInfo) {
+    option (google.api.http) = {
+      post: "/v1/admin/agents/upsert"
+      body: "*"
+    };
+  }
+
+  rpc ListAdminAccounts(ListAdminAccountsRequest) returns (ListAdminAccountsReply) {
+    option (google.api.http) = {
+      post: "/v1/admin/accounts/list"
+      body: "*"
+    };
+  }
+
+  rpc UpsertAdminAccount(UpsertAdminAccountRequest) returns (AdminAccount) {
+    option (google.api.http) = {
+      post: "/v1/admin/accounts/upsert"
+      body: "*"
+    };
+  }
+
+  rpc ListAuditLogs(ListAuditLogsRequest) returns (ListAuditLogsReply) {
+    option (google.api.http) = {
+      post: "/v1/admin/audit-logs/list"
+      body: "*"
+    };
+  }
+
+  rpc ListExistingSkills(skill.v1.AdminListExistingSkillsRequest) returns (skill.v1.AdminListExistingSkillsReply) {
+    option (google.api.http) = {
+      post: "/v1/admin/skills/existing"
+      body: "*"
+    };
+  }
+
+  rpc FilterUsersBySkills(skill.v1.AdminFilterUsersBySkillsRequest) returns (skill.v1.AdminFilterUsersBySkillsReply) {
+    option (google.api.http) = {
+      post: "/v1/admin/users/filter-by-skills"
+      body: "*"
+    };
+  }
+
+  rpc BatchPushJob(push.v1.AdminBatchPushJobRequest) returns (push.v1.AdminBatchPushJobReply) {
+    option (google.api.http) = {
+      post: "/v1/admin/jobs/batch-push"
+      body: "*"
+    };
+  }
+
+  rpc StartAutoPushJob(push.v1.AdminStartAutoPushJobRequest) returns (push.v1.AutoPushTaskStatus) {
+    option (google.api.http) = {
+      post: "/v1/admin/jobs/auto-push/start"
+      body: "*"
+    };
+  }
+
+  rpc GetAutoPushTask(push.v1.AdminGetAutoPushTaskRequest) returns (push.v1.AutoPushTaskStatus) {
+    option (google.api.http) = {
+      post: "/v1/admin/jobs/auto-push/status"
+      body: "*"
+    };
+  }
+
+  rpc AckAutoPushTask(push.v1.AdminAckAutoPushTaskRequest) returns (push.v1.AutoPushTaskStatus) {
+    option (google.api.http) = {
+      post: "/v1/admin/jobs/auto-push/ack"
+      body: "*"
+    };
+  }
+
+  // Public ticket-gated job detail endpoint (no admin JWT required).
+  rpc OpenJobByTicket(push.v1.AdminOpenJobByTicketRequest) returns (push.v1.AdminOpenJobByTicketReply) {
+    option (google.api.http) = {
+      post: "/v1/admin/jobs/open-by-ticket"
+      body: "*"
+    };
+  }
+
+  rpc GetJobPushStats(push.v1.AdminGetJobPushStatsRequest) returns (push.v1.AdminGetJobPushStatsReply) {
+    option (google.api.http) = {
+      post: "/v1/admin/jobs/push-stats"
+      body: "*"
+    };
+  }
+
+  rpc ListJobPushBatches(push.v1.AdminListJobPushBatchesRequest) returns (push.v1.AdminListJobPushBatchesReply) {
+    option (google.api.http) = {
+      post: "/v1/admin/jobs/push-batches"
+      body: "*"
+    };
+  }
+}
+
+message DeleteReply {
+  bool deleted = 1;
+}
+
+message AdminLoginRequest {
+  string username = 1 [(validate.rules).string = {min_len: 3, max_len: 64}];
+  string password = 2 [(validate.rules).string = {min_len: 6, max_len: 128}];
+}
+
+message AdminAccount {
+  string admin_id = 1;
+  string username = 2;
+  string display_name = 3;
+  string role = 4;
+  repeated string permissions = 5;
+  bool enabled = 6;
+  google.protobuf.Timestamp created_at = 7;
+  google.protobuf.Timestamp updated_at = 8;
+}
+
+message AdminLoginReply {
+  string access_token = 1;
+  google.protobuf.Timestamp expires_at = 2;
+  AdminAccount account = 3;
+}
+
+message GetAdminMeRequest {}
+
+message ListAdminAccountsRequest {
+  int32 page_size = 1 [(validate.rules).int32 = {gte: 0, lte: 100}];
+  int32 page_offset = 2 [(validate.rules).int32 = {gte: 0}];
+}
+
+message ListAdminAccountsReply {
+  repeated AdminAccount items = 1;
+  int32 total = 2;
+}
+
+message UpsertAdminAccountRequest {
+  string username = 1 [(validate.rules).string = {min_len: 3, max_len: 64}];
+  string display_name = 2 [(validate.rules).string = {min_len: 1, max_len: 64}];
+  string password = 3 [(validate.rules).string = {max_len: 128}];
+  string role = 4 [(validate.rules).string = {in: ["super_admin", "operator", "analyst"]}];
+  bool enabled = 5;
+}
+
+message AuditLogItem {
+  int64 id = 1;
+  string admin_id = 2;
+  string username = 3;
+  string action = 4;
+  string target_id = 5;
+  string summary = 6;
+  string ip = 7;
+  google.protobuf.Timestamp created_at = 8;
+}
+
+message ListAuditLogsRequest {
+  string action = 1 [(validate.rules).string = {max_len: 64}];
+  string admin_id = 2 [(validate.rules).string = {max_len: 64}];
+  int32 page_size = 3 [(validate.rules).int32 = {gte: 0, lte: 100}];
+  int32 page_offset = 4 [(validate.rules).int32 = {gte: 0}];
+}
+
+message ListAuditLogsReply {
+  repeated AuditLogItem items = 1;
+  int32 total = 2;
+}

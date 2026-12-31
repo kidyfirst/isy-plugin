@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package skill.v1;
+
+import "errors/errors.proto";
+
+option go_package = "github.com/atreus-go/idl/skill/v1;v1";
+
+enum SkillErrorReason {
+  option (errors.default_code) = 500;
+
+  SKILL_ERROR_REASON_UNSPECIFIED = 0;
+  INVALID_AGENT_ID = 1 [(errors.code) = 400];
+  SKILL_NOT_FOUND = 2 [(errors.code) = 404];
+  AGENT_NOT_FOUND = 3 [(errors.code) = 404];
+  UNAUTHORIZED_INTERNAL = 4 [(errors.code) = 403];
+}

@@ -1,0 +1,28 @@
+{
+  "name": "isy",
+  "version": "0.1.0",
+  "description": "it's you~ (isy) — 根据日常使用 Agent 的真实行为在本地提取脱敏技能画像，推荐与您技能匹配的机会，更快的被发现。",
+  "author": {
+    "name": "kidy"
+  },
+  "expertType": "agent",
+  "agentName": "isy",
+  "displayName": {
+    "en": "it's you~ (isy)",
+    "zh": "it's you~ (isy)"
+  },
+  "profession": {
+    "en": "Skill Profile & Opportunity Match Assistant",
+    "zh": "个人技能画像与机会匹配助手"
+  },
+  "displayDescription": {
+    "en": "Privacy-first local skill profiling that surfaces opportunities matching what you genuinely do every day.",
+    "zh": "在充分保护隐私的前提下，沉淀您的真实技能画像，并将更精准的新机会更快送到您面前。"
+  },
+  "tags": ["职业发展", "效率工具", "隐私优先"],
+  "quickPrompts": [
+    "检查我的 isy 登录状态",
+    "看看我最近积累了哪些技能关键词",
+    "推荐今天和我最匹配的新机会"
+  ]
+}

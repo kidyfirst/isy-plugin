@@ -1,0 +1,45 @@
+run:
+  timeout: 5m
+  tests: true
+
+linters:
+  disable-all: true
+  enable:
+    - errcheck
+    - gofmt
+    - gosimple
+    - govet
+    - ineffassign
+    - revive
+    - staticcheck
+    - unused
+
+linters-settings:
+  revive:
+    rules:
+      - name: blank-imports
+      - name: context-as-argument
+      - name: dot-imports
+      - name: error-return
+      - name: error-strings
+      - name: error-naming
+      - name: exported
+      - name: increment-decrement
+      - name: var-naming
+      - name: package-comments
+      - name: receiver-naming
+      - name: indent-error-flow
+      - name: superfluous-else
+
+issues:
+  exclude-dirs:
+    - bin
+    - node_modules
+    - .next
+  exclude-files:
+    - ".*\\.pb\\.go$"
+    - ".*\\.pb\\.validate\\.go$"
+    - ".*_http\\.pb\\.go$"
+    - ".*_grpc\\.pb\\.go$"
+    - ".*_errors\\.pb\\.go$"
+    - "wire_gen\\.go$"

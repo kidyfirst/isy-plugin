@@ -1,0 +1,6 @@
+packages:
+  - tools/pb_to_ts
+  - web/admin
+
+ignoredBuiltDependencies:
+  - '@biomejs/biome'

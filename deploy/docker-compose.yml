@@ -1,0 +1,67 @@
+services:
+  isy:
+    image: alpine:3.21
+    restart: unless-stopped
+    working_dir: /app
+    command: ["./isy-server", "-conf", "./configs/isy/config.yaml"]
+    environment:
+      ISY_DB_PATH: /app/data/isy.db
+      ISY_INIT_SQL: /app/sql/isy_init.sql
+      ISY_MIGRATIONS_DIR: /app/migrations/isy
+      ISY_ADMIN_WEB_URL: "${ISY_ADMIN_WEB_URL:-http://124.220.75.28}"
+      ATREUS_HTTP_ADDR: 0.0.0.0:8000
+      ATREUS_GRPC_ADDR: 0.0.0.0:9000
+      ATREUS_INTERNAL_SERVICE_TOKEN: "${ATREUS_INTERNAL_SERVICE_TOKEN}"
+    volumes:
+      - ./bin/isy-server:/app/isy-server:ro
+      - ./configs/isy:/app/configs/isy:ro
+      - ./sql:/app/sql:ro
+      - ./migrations/isy:/app/migrations/isy:ro
+      - ./data/isy:/app/data
+    networks:
+      - isy_net
+
+  admin:
+    image: alpine:3.21
+    restart: unless-stopped
+    depends_on:
+      - isy
+    working_dir: /app
+    command: ["./admin-server", "-conf", "./configs/admin/config.yaml"]
+    environment:
+      ADMIN_DB_PATH: /app/data/admin.db
+      ADMIN_INIT_SQL: /app/sql/admin_init.sql
+      ADMIN_MIGRATIONS_DIR: /app/migrations/admin
+      ATREUS_ADMIN_HTTP_ADDR: 0.0.0.0:8001
+      ATREUS_ADMIN_GRPC_ADDR: 0.0.0.0:9001
+      ATREUS_ISY_GRPC_ADDR: isy:9000
+      ATREUS_INTERNAL_SERVICE_TOKEN: "${ATREUS_INTERNAL_SERVICE_TOKEN}"
+      ATREUS_ADMIN_JWT_SECRET: "${ATREUS_ADMIN_JWT_SECRET}"
+      ATREUS_BOOTSTRAP_ADMIN_USER: "${ATREUS_BOOTSTRAP_ADMIN_USER}"
+      ATREUS_BOOTSTRAP_ADMIN_PASSWORD: "${ATREUS_BOOTSTRAP_ADMIN_PASSWORD}"
+    volumes:
+      - ./bin/admin-server:/app/admin-server:ro
+      - ./configs/admin:/app/configs/admin:ro
+      - ./sql:/app/sql:ro
+      - ./migrations/admin:/app/migrations/admin:ro
+      - ./data/admin:/app/data
+    networks:
+      - isy_net
+
+  nginx:
+    image: nginx:alpine
+    restart: unless-stopped
+    depends_on:
+      - isy
+      - admin
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/docker.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./web:/usr/share/nginx/html:ro
+    networks:
+      - isy_net
+
+networks:
+  isy_net:
+    driver: bridge

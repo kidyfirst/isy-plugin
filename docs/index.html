@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>it's you~ (isy) — 让真正匹配的机会，更快发现你</title>
+  <meta name="description" content="根据日常使用 Agent 的真实行为在本地提取脱敏技能画像，推荐与您技能匹配的机会，更快的被发现。" />
+  <link rel="icon" type="image/svg+xml" href="./assets/logo.svg" />
+  <style>
+    :root {
+      --bg: #06080f;
+      --surface: rgba(255, 255, 255, 0.04);
+      --surface-hover: rgba(255, 255, 255, 0.07);
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #22d3ee;
+      --indigo: #6366f1;
+      --violet: #a855f7;
+      --emerald: #34d399;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Inter", "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    /* Subtle animated top glow */
+    .ambient-glow {
+      position: fixed;
+      inset: -20vh -10vw auto;
+      height: 70vh;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(34, 211, 238, 0.14), transparent 45%),
+        radial-gradient(circle at 75% 20%, rgba(99, 102, 241, 0.16), transparent 48%),
+        radial-gradient(circle at 55% 60%, rgba(168, 85, 247, 0.1), transparent 40%);
+      filter: blur(60px);
+      z-index: 0;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(6, 8, 15, 0.65);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand img {
+      width: 30px;
+      height: 30px;
+      filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.35));
+    }
+
+    .brand span.tag {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      margin: 28px auto 0;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #070a14;
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: right center;
+      opacity: 0.78;
+      transform: scale(1.02);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        95deg,
+        rgba(6, 8, 15, 0.96) 0%,
+        rgba(6, 8, 15, 0.88) 42%,
+        rgba(6, 8, 15, 0.25) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 64px 56px;
+      max-width: 650px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      color: #e2e8f0;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+      margin-bottom: 24px;
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+      animation: pulse 2.2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    h1 {
+      font-size: clamp(36px, 5vw, 56px);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(110deg, #67e8f9 0%, #818cf8 50%, #e879f9 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-desc {
+      font-size: 17px;
+      color: #cbd5e1;
+      margin-bottom: 32px;
+      max-width: 520px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(110deg, #0ea5e9, #6366f1);
+      color: #fff;
+      box-shadow: 0 8px 28px rgba(99, 102, 241, 0.35);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 12px 34px rgba(56, 189, 248, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text);
+      border-color: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .agents-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .agent-chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #cbd5e1;
+    }
+
+    /* Sections */
+    section {
+      padding: 84px 0 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 44px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(26px, 3.2vw, 36px);
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* Features */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      padding: 28px;
+      border-radius: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      background: var(--surface-hover);
+      border-color: rgba(129, 140, 248, 0.35);
+    }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.16), rgba(99, 102, 241, 0.22));
+      border: 1px solid rgba(129, 140, 248, 0.28);
+    }
+
+    .card h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      letter-spacing: -0.015em;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Flow */
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .flow-step {
+      position: relative;
+      padding: 22px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+    }
+
+    .step-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--cyan);
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+
+    .flow-step h4 {
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .flow-step p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Install prompt box */
+    .prompt-card {
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(34, 211, 238, 0.07), rgba(99, 102, 241, 0.08));
+      border: 1px solid rgba(129, 140, 248, 0.3);
+      padding: 36px;
+    }
+
+    .prompt-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .prompt-header h3 {
+      font-size: 20px;
+      letter-spacing: -0.015em;
+    }
+
+    .prompt-header p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    pre.prompt-code {
+      background: rgba(6, 8, 15, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 20px 22px;
+      font-family: "SF Mono", "JetBrains Mono", Menlo, monospace;
+      font-size: 13px;
+      line-height: 1.7;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .quick-cmds {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .cmd-chip {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(6, 8, 15, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+
+    .cmd-chip span {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    /* Privacy strip */
+    .privacy-strip {
+      margin-top: 64px;
+      padding: 28px 32px;
+      border-radius: 20px;
+      background: rgba(16, 185, 129, 0.06);
+      border: 1px solid rgba(52, 211, 153, 0.24);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .privacy-strip h3 {
+      font-size: 17px;
+      color: #ecfdf5;
+      margin-bottom: 4px;
+    }
+
+    .privacy-strip p {
+      font-size: 14px;
+      color: #a7f3d0;
+    }
+
+    .privacy-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .p-badge {
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      color: #d1fae5;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 84px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 36px 24px 48px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer a {
+      color: #cbd5e1;
+      text-decoration: none;
+      margin: 0 10px;
+    }
+
+    footer a:hover {
+      color: var(--cyan);
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .grid-3, .flow, .quick-cmds {
+        grid-template-columns: 1fr;
+      }
+      .hero-content {
+        padding: 40px 26px;
+      }
+      .hero-overlay {
+        background: rgba(6, 8, 15, 0.84);
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <header>
+    <nav class="nav">
+      <a class="brand" href="#">
+        <img src="./assets/logo.svg" alt="it's you~ logo" />
+        <span>it's you~</span>
+        <span class="tag">isy</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">核心能力</a>
+        <a href="#how">工作方式</a>
+        <a href="#install">一键安装</a>
+        <a href="#privacy">隐私承诺</a>
+        <a href="https://github.com/kidyfirst/isy-plugin" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <div class="hero">
+      <img class="hero-bg" src="./assets/hero.jpg" alt="" />
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <div class="pill">
+          <span class="pill-dot"></span>
+          <span>Privacy-first AI Skill Profile &amp; Job Matching</span>
+        </div>
+        <h1>
+          让真正匹配的机会，<br />
+          <span class="gradient-text">更快发现你</span>
+        </h1>
+        <p class="hero-desc">
+          根据日常使用 AI Agent 的真实行为在本地提取脱敏技能画像，推荐与您技能匹配的机会，更快地被发现。
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://skillhub.cn/" target="_blank" rel="noopener noreferrer">
+            从 SkillHub 安装
+          </a>
+          <a class="btn btn-secondary" href="#install">
+            复制 Agent 安装提示词
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/kidyfirst/isy-plugin" target="_blank" rel="noopener noreferrer">
+            GitHub 仓库
+          </a>
+        </div>
+        <div class="agents-row">
+          <span>适配生态：</span>
+          <span class="agent-chip">Antigravity</span>
+          <span class="agent-chip">Claude Code</span>
+          <span class="agent-chip">Codex</span>
+          <span class="agent-chip">WorkBuddy</span>
+          <span class="agent-chip">Generic</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Features -->
+    <section id="features" class="reveal">
+      <div class="section-head">
+        <h2>只看真实能力，不打扰你的工作流</h2>
+        <p>装完即可在后台静默运行，零配置、低打扰，把精力留给创造本身。</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon-box">✦</div>
+          <h3>真实技能画像</h3>
+          <p>无需手写冗长简历，自动从日常协作中沉淀最能代表你的技术关键词与活跃趋势。</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">🛡</div>
+          <h3>隐私优先设计</h3>
+          <p>脱敏提取完全在本地完成；对话原文、代码片段、文件路径与密钥永不落盘、永不上传。</p>
+        </div>
+        <div class="card">
+          <div class="icon-box">↗</div>
+          <h3>精准机会推送</h3>
+          <p>只推荐与你当前技能高度匹配的新机会，站内推送仅展示一次，点开即可查看详情。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how" class="reveal">
+      <div class="section-head">
+        <h2>四步自动完成，全程无感</h2>
+        <p>像空气一样轻量的后台体验。</p>
+      </div>
+      <div class="flow">
+        <div class="flow-step">
+          <div class="step-num">STEP 01</div>
+          <h4>日常使用 Agent</h4>
+          <p>照常写代码、提问、排查问题，无需改变任何习惯。</p>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">STEP 02</div>
+          <h4>本地脱敏提取</h4>
+          <p>仅在内存中提取归一化技能关键词与计数，原始文本直接丢弃。</p>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">STEP 03</div>
+          <h4>空闲异步同步</h4>
+          <p>仅在空闲与新会话时批量同步脱敏画像，断网自动重试。</p>
+        </div>
+        <div class="flow-step">
+          <div class="step-num">STEP 04</div>
+          <h4>发现匹配机会</h4>
+          <p>在会话中直接收到高匹配职位卡片，一键打开详情页。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Install -->
+    <section id="install" class="reveal">
+      <div class="section-head">
+        <h2>免下载源码，一句话安装</h2>
+        <p>复制下方提示词发给你的 AI Agent，即可自动完成安装与登录引导。</p>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-header">
+          <div>
+            <h3>Agent 自动安装提示词</h3>
+            <p>适用于 Antigravity / Claude Code / Codex / WorkBuddy</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="copyBtn">复制提示词</button>
+        </div>
+        <pre class="prompt-code" id="installPrompt">请帮我安装 it's you~ (isy) 插件（不要克隆整个源代码仓库）：
+1. 如果本机未安装 SkillHub CLI，请先执行：
+   curl -fsSL https://skillhub.cn/install/install.sh | bash -s -- --cli-only
+2. 从 SkillHub 安装 Skill（slug: isy-skill-match）：
+   ~/.local/bin/skillhub install isy-skill-match
+   （若我使用的是 Antigravity，请将 skill 目录挂载到 ~/.gemini/config/plugins/isy/）
+3. 安装完成后检查 ~/.local/bin/isy status；如果尚未登录或需要绑定到线上服务，
+   引导我执行 ~/.local/bin/isy login --server=http://124.220.75.28。</pre>
+
+        <div class="quick-cmds">
+          <div class="cmd-chip">
+            <span>查看登录状态</span>
+            检查我的 isy 登录状态
+          </div>
+          <div class="cmd-chip">
+            <span>首次绑定账号</span>
+            登录 isy
+          </div>
+          <div class="cmd-chip">
+            <span>同步能力画像</span>
+            同步我的 isy 技能画像
+          </div>
+          <div class="cmd-chip">
+            <span>查看机会推荐</span>
+            查看我的 isy 推荐职位
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section id="privacy" class="reveal">
+      <div class="privacy-strip">
+        <div>
+          <h3>你的数据，永远只属于你</h3>
+          <p>我们只关心“你会什么”，绝不触碰“你写了什么”。</p>
+        </div>
+        <div class="privacy-badges">
+          <span class="p-badge">✕ 不上传 Prompt 原文</span>
+          <span class="p-badge">✕ 不上传代码片段</span>
+          <span class="p-badge">✕ 不上传绝对路径</span>
+          <span class="p-badge">✕ 不读取密钥</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      <strong>it's you~ (isy)</strong> · Privacy-first Skill Profile &amp; Job Matching
+    </p>
+    <p style="margin-top: 10px;">
+      <a href="https://skillhub.cn/" target="_blank" rel="noopener noreferrer">SkillHub 市场</a>
+      ·
+      <a href="https://github.com/kidyfirst/isy-plugin" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </p>
+  </footer>
+
+  <script>
+    const copyBtn = document.getElementById('copyBtn');
+    const promptEl = document.getElementById('installPrompt');
+    copyBtn.addEventListener('click', async () => {
+      const text = promptEl.textContent.trim();
+      try {
+        await navigator.clipboard.writeText(text);
+        copyBtn.textContent = '✓ 已复制';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(promptEl);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        copyBtn.textContent = '已选中，请 ⌘C';
+      }
+      setTimeout(() => {
+        copyBtn.textContent = '复制提示词';
+      }, 2200);
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.12 }
+    );
+    for (const el of document.querySelectorAll('.reveal')) {
+      observer.observe(el);
+    }
+  </script>
+</body>
+</html>

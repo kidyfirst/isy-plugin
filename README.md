@@ -138,7 +138,9 @@ push-work/
    curl -fsSL https://skillhub.cn/install/install.sh | bash -s -- --cli-only
 2. 从 SkillHub 安装 Skill（slug: isy-skill-match）：
    ~/.local/bin/skillhub install isy-skill-match
-   （若我使用的是 Antigravity，请将 skill 目录挂载到 ~/.gemini/config/plugins/isy/）
+   并按技能包内 hooks/ 配置自动采集生命周期 Hook（保留我原有配置）：
+   - WorkBuddy：将 hooks/workbuddy.settings.json 中的 hooks 合并到 ~/.workbuddy-ai/settings.json（先备份）
+   - Antigravity：将 skill 与 hooks/antigravity.hooks.json 挂载到 ~/.gemini/config/plugins/isy/
 3. 安装完成后检查 ~/.local/bin/isy status；如果尚未登录或需要绑定到线上服务，
    引导我执行 ~/.local/bin/isy login --server=http://124.220.75.28。
 ```

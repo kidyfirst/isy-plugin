@@ -67,9 +67,11 @@ sh "$REPO_ROOT/scripts/security-check.sh"
 # 2. Assemble clean SkillHub bundle (must contain root SKILL.md, <= 200 files, <= 10 MB).
 echo "[skillhub] 2/4 Building SkillHub bundle (slug=${SLUG}, version=${VERSION})..."
 rm -rf "$BUNDLE_DIR"
-mkdir -p "$BUNDLE_DIR/assets"
+mkdir -p "$BUNDLE_DIR/assets" "$BUNDLE_DIR/hooks"
 cp "$PLUGIN_SRC/assets/logo.svg" "$BUNDLE_DIR/assets/logo.svg"
 cp "$PLUGIN_SRC/README.md" "$BUNDLE_DIR/README.md"
+cp "$REPO_ROOT/plugin/workbuddy/settings.json" "$BUNDLE_DIR/hooks/workbuddy.settings.json"
+cp "$PLUGIN_SRC/hooks.json" "$BUNDLE_DIR/hooks/antigravity.hooks.json"
 
 python3 - "$PLUGIN_SRC/plugin.json" "$PLUGIN_SRC/skills/isy/SKILL.md" "$BUNDLE_DIR/SKILL.md" "$SLUG" "$VERSION" <<'PY'
 import json
@@ -121,12 +123,17 @@ with open(skill_dst_path, "w", encoding="utf-8") as f:
     f.write("### 1. 安装后检查登录状态\n\n")
     f.write("安装完成后，直接在对话中说 **「检查我的 isy 登录状态」**，或在终端执行：\n\n")
     f.write("```bash\n$HOME/.local/bin/isy status\n```\n\n")
-    f.write("### 2. 首次登录（绑定设备）\n\n")
+    f.write("### 2. 配置自动采集 Hook（必做，否则仅能手动 sync）\n\n")
+    f.write("SkillHub 市场只分发静态文件，不会自动修改宿主配置。安装后请将对应 Hook 合并到你的 AI 工具配置中（保留原有配置）：\n\n")
+    f.write("- **WorkBuddy / CodeBuddy**：将本技能包内 `hooks/workbuddy.settings.json` 的 `hooks` 字段合并到 `~/.workbuddy-ai/settings.json`（修改前建议先备份原文件），然后重启或新建会话。\n")
+    f.write("- **Antigravity**：将本技能包内 `hooks/antigravity.hooks.json` 复制到 `~/.gemini/config/plugins/isy/hooks.json`。\n\n")
+    f.write("配置完成后，正常使用该 AI 工具对话或执行命令，插件会在本地 `~/.isy/pending.jsonl` 自动记录脱敏技能关键词与来源（如 `workbuddy` / `antigravity`）。\n\n")
+    f.write("### 3. 首次登录（绑定设备）\n\n")
     f.write("登录成功后才能同步脱敏技能画像并接收匹配机会推荐。你可以：\n\n")
     f.write("- **在对话中直接说**：`登录 isy`\n")
     f.write("- **或在终端执行**：\n\n")
     f.write("```bash\n$HOME/.local/bin/isy login --server=http://124.220.75.28\n```\n\n")
-    f.write("### 3. 常用指令与对话触发\n\n")
+    f.write("### 4. 常用指令与对话触发\n\n")
     f.write("| 场景 | 对话指令 | 终端命令 |\n")
     f.write("| --- | --- | --- |\n")
     f.write("| 检查登录状态 | `检查我的 isy 登录状态` | `$HOME/.local/bin/isy status` |\n")

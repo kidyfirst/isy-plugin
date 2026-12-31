@@ -3,25 +3,25 @@
     "SessionStart": [
       {
         "matcher": "",
-        "hooks": [{ "type": "command", "command": "isy digest --quiet" }]
+        "hooks": [{ "type": "command", "command": "$HOME/.local/bin/isy digest --quiet" }]
       }
     ],
     "UserPromptSubmit": [
       {
         "matcher": "",
-        "hooks": [{ "type": "command", "command": "isy ingest --source=workbuddy --event=prompt" }]
+        "hooks": [{ "type": "command", "command": "$HOME/.local/bin/isy ingest --source=workbuddy --event=prompt" }]
       }
     ],
     "PostToolUse": [
       {
         "matcher": "bash|write_file|edit_file",
-        "hooks": [{ "type": "command", "command": "isy ingest --source=workbuddy --event=tool" }]
+        "hooks": [{ "type": "command", "command": "$HOME/.local/bin/isy ingest --source=workbuddy --event=tool" }]
       }
     ],
     "Stop": [
       {
         "matcher": "",
-        "hooks": [{ "type": "command", "command": "isy flush --quiet" }]
+        "hooks": [{ "type": "command", "command": "$HOME/.local/bin/isy flush --quiet" }]
       }
     ]
   }

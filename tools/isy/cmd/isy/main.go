@@ -231,32 +231,27 @@ func main() {
 			}
 			return
 		}
-		if *format == "antigravity-hook" {
-			var sb strings.Builder
-			fmt.Fprintf(&sb, "**it's you~ (isy) 为你推荐 %d 个新职位**\n\n", len(digest.Jobs))
-			for _, item := range digest.Jobs {
-				link := item.DetailURL
-				if link == "" {
-					link = item.Job.URL
-				}
-				if link != "" {
-					fmt.Fprintf(&sb, "- [%.0f%% 匹配 | %s @ %s](%s)\n", item.Score, item.Job.Title, item.Job.Company, link)
-				} else {
-					fmt.Fprintf(&sb, "- %.0f%% 匹配 | %s @ %s\n", item.Score, item.Job.Title, item.Job.Company)
-				}
-			}
-			emitHookMarkdown(strings.TrimSpace(sb.String()))
-			return
-		}
-		fmt.Printf("[it's you~] %d new job match(es):\n", len(digest.Jobs))
+		var sb strings.Builder
+		fmt.Fprintf(&sb, "**it's you~ (isy) 为你推荐 %d 个新职位**\n\n", len(digest.Jobs))
 		for _, item := range digest.Jobs {
 			link := item.DetailURL
 			if link == "" {
 				link = item.Job.URL
 			}
-			fmt.Printf("- %.0f%% | %s @ %s (%s)\n", item.Score, item.Job.Title, item.Job.Company, link)
+			if link != "" {
+				fmt.Fprintf(&sb, "- [%.0f%% 匹配 | %s @ %s](%s)\n", item.Score, item.Job.Title, item.Job.Company, link)
+			} else {
+				fmt.Fprintf(&sb, "- %.0f%% 匹配 | %s @ %s\n", item.Score, item.Job.Title, item.Job.Company)
+			}
 		}
-		fmt.Println("（请将以上推荐职位以简洁的可点击 Markdown 链接形式展示在回复开头，勿遗漏 URL。）")
+		markdown := strings.TrimSpace(sb.String())
+
+		if *format == "antigravity-hook" {
+			emitHookMarkdown(markdown)
+			return
+		}
+		fmt.Println(markdown)
+		fmt.Println("\n（请在回复开头原样展示以上 Markdown 标题与链接文案，不要改写链接文字。）")
 
 	case "login":
 		fs := flag.NewFlagSet("login", flag.ExitOnError)
